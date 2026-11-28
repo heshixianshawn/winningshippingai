@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>航速决策卡 · 测试版</title>
+<style>
+:root{
+  --bg:#f5f6f7; --card:#fff; --line:#e3e5e7; --ink:#1f2328; --muted:#6b7280;
+  --blue:#185fa5; --blue-bg:#e6f1fb; --green:#0f6e56; --green-bg:#e1f5ee;
+  --amber:#854f0b; --amber-bg:#faeeda; --red:#a32d2d; --red-bg:#fcebeb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+h1{font-size:18px;font-weight:600;margin:0}
+.tag{font-size:12px;color:var(--muted);background:#eceef0;padding:2px 8px;border-radius:10px}
+.meta{font-size:12px;color:var(--muted);margin-bottom:12px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.bar-t{font-size:12px;color:var(--muted);margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 16px;font-size:13px}
+.kv b{font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.cname{font-size:16px;font-weight:600}
+.csub{font-size:12px;color:var(--muted)}
+.badge{font-size:12px;padding:2px 9px;border-radius:10px;white-space:nowrap}
+.b-hi{color:var(--green);background:var(--green-bg)}
+.b-md{color:var(--amber);background:var(--amber-bg)}
+.b-lo{color:var(--red);background:var(--red-bg)}
+.voy{font-size:13px;color:var(--muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.col{background:#f7f8f9;border-radius:8px;padding:10px}
+.col.rec{background:var(--blue-bg)}
+.col-h{font-size:12px;color:var(--muted);margin-bottom:6px}
+.metric{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.metric span{color:var(--muted)}
+.metric b{font-weight:600;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-bottom:10px}
+.row .k{color:var(--muted)}
+.cii{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;background:#fafbfb;border-radius:8px;padding:9px 10px;margin-bottom:10px}
+.rate{font-weight:600}
+.rA,.rB{color:var(--green)} .rC{color:var(--amber)} .rD,.rE{color:var(--red)}
+.notes{font-size:12px;color:var(--muted);margin-bottom:10px}
+.notes li{margin:1px 0}
+.concl{border-left:3px solid var(--blue);padding:6px 0 6px 10px;background:#f4f8fc;border-radius:0 6px 6px 0}
+.concl .a{font-weight:600;font-size:14px;margin-bottom:3px}
+.concl .r{font-size:13px;color:#374151}
+.cost{color:var(--blue)}
+.up{color:var(--red)} .down{color:var(--green)}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.7}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted)}
+html[data-view="captain"] .cost-only{display:none!important}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>航速决策卡</h1>
+    <span class="tag" id="tagVer">测试版</span>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="bar cost-only" id="inputsBar"></div>
+  <div id="cards"></div>
+  <div class="foot">
+    数据来源：mini 每日 06:30 生成的 speed_decision.json（本页为样例数据渲染）<br>
+    口径：货量 DWT ｜ 航速 SOG（对地，含流影响未扣除）｜ 油耗全船（主机+副机+锅炉）<br>
+    系统仅提供建议，是否调整由船长裁定 ｜ ?view=captain 隐藏成本字段
+  </div>
+</div>
+
+<script type="application/json" id="inline-data">
+{
+ "generated": "2026-11-28 15:15",
+ "version": "v1.1-test",
+ "inputs": {
+  "fuel_price_hsfo": 596.5,
+  "fuel_price_vlsfo": 811.5,
+  "hire_usd_day": 42000,
+  "hire_source": "测试值(BCI系数待校准)",
+  "freight_tightness": "平",
+  "price_date": "Nov 26"
+ },
+ "ships": [
+  {
+   "name": "WINNING AMBITION",
+   "type_group": "325K-BEIHAI",
+   "voyage": {"from":"PORT DE BOKE","to":"YANTAI","dist_nm":11500,"cargo_t":324949.0,"status":"Laden"},
+   "current": {"rpm":null,"sog_kn":null,"foc_t_day":null},
+   "recommend": {"action":"维持当前","reason":"Laden 段样本 3 天，未达 5 天可靠阈值，暂不建议调整","rpm":44.0,"sog_kn":11.13,"foc_t_day":null,"binding_constraint":"economic","delta_cost_usd_day":null,"confidence":"中"},
+   "cii": {"ytd_aer":null,"required":null,"margin_pct":null,"projected_rating":null,"budget_used_pct":null},
+   "notes": ["Laden 段样本 3 天","曲线版本 v0-test","SOG 含流影响未扣除"]
+  },
+  {
+   "name": "WINNING BRAVE",
+   "type_group": "325K-BEIHAI",
+   "voyage": {"from":"PORT DE BOKE","to":"YANTAI","dist_nm":11500,"cargo_t":324965.0,"status":"Laden"},
+   "current": {"rpm":null,"sog_kn":null,"foc_t_day":null},
+   "recommend": {"action":"维持当前","reason":"Laden 段样本 34 天，未达 5 天可靠阈值，暂不建议调整","rpm":51.0,"sog_kn":12.15,"foc_t_day":null,"binding_constraint":"economic","delta_cost_usd_day":null,"confidence":"高"},
+   "cii": {"ytd_aer":null,"required":null,"margin_pct":null,"projected_rating":null,"budget_used_pct":null},
+   "notes": ["Laden 段样本 34 天","曲线版本 v0-test","SOG 含流影响未扣除"]
+  },
+  {
+   "name": "WINNING CREATION",
+   "type_group": "325K-HENGLI",
+   "voyage": {"from":"PORT DE BOKE","to":"YANTAI","dist_nm":11500,"cargo_t":324984.0,"status":"Laden"},
+   "current": {"rpm":null,"sog_kn":null,"foc_t_day":null},
+   "recommend": {"action":"维持当前","reason":"Laden 段样本 2 天，未达 5 天可靠阈值，暂不建议调整","rpm":50.0,"sog_kn":12.02,"foc_t_day":null,"binding_constraint":"economic","delta_cost_usd_day":null,"confidence":"低"},
+   "cii": {"ytd_aer":null,"required":null,"margin_pct":null,"projected_rating":null,"budget_used_pct":null},
+   "notes": ["Laden 段样本 2 天","曲线版本 v0-test","SOG 含流影响未扣除"]
+  },
+  {
+   "name": "WINNING DEVOTION",
+   "type_group": "325K-HENGLI",
+   "voyage": {"from":"PORT DE BOKE","to":"YANTAI","dist_nm":11500,"cargo_t":325000.0,"status":"Ballast"},
+   "current": {"rpm":null,"sog_kn":null,"foc_t_day":null},
+   "recommend": {"action":"维持当前","reason":"Ballast 段样本 3 天，未达 5 天可靠阈值，暂不建议调整","rpm":45.0,"sog_kn":12.33,"foc_t_day":null,"binding_constraint":"economic","delta_cost_usd_day":null,"confidence":"中"},
+   "cii": {"ytd_aer":null,"required":null,"margin_pct":null,"projected_rating":null,"budget_used_pct":null},
+   "notes": ["Ballast 段样本 3 天","曲线版本 v0-test","SOG 含流影响未扣除"]
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  if(params.get('view')==='captain'){document.documentElement.setAttribute('data-view','captain');}
+
+  var DASH='—';
+  function n(v,d){ if(v===null||v===undefined||v==='') return DASH; return Number(v).toFixed(d); }
+  function int(v){ if(v===null||v===undefined||v==='') return DASH; return Math.round(Number(v)).toLocaleString('en-US'); }
+  function esc(s){ return (s===null||s===undefined)?DASH:String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var BIND={economic:'经济最优',cii:'CII 约束',schedule:'船期约束'};
+  var CLS={'高':'b-hi','中':'b-md','低':'b-lo'};
+
+  function render(d){
+    if(!d || !Array.isArray(d.ships)){
+      document.getElementById('cards').innerHTML='<div class="empty">数据格式不符：缺少 ships 数组，不渲染猜测数据。</div>';
+      return;
+    }
+    document.getElementById('tagVer').textContent=esc(d.version||'测试版')+' · 样例';
+    document.getElementById('meta').textContent='生成时间 '+esc(d.generated)+' ｜ 共 '+d.ships.length+' 艘';
+
+    var inp=d.inputs||{};
+    document.getElementById('inputsBar').innerHTML=
+      '<div class="bar-t">市场输入（' + esc(inp.price_date) + '）</div>'+
+      '<div class="kv">'+
+        '<div>HSFO <b>'+n(inp.fuel_price_hsfo,1)+'</b> USD/t</div>'+
+        '<div>VLSFO <b>'+n(inp.fuel_price_vlsfo,1)+'</b> USD/t</div>'+
+        '<div>日租金 <b>'+int(inp.hire_usd_day)+'</b> USD/day</div>'+
+        '<div>租金来源 <b>'+esc(inp.hire_source)+'</b></div>'+
+        '<div>运力松紧 <b>'+esc(inp.freight_tightness)+'</b></div>'+
+      '</div>';
+
+    var html='';
+    d.ships.forEach(function(s){
+      var v=s.voyage||{}, c=s.current||{}, r=s.recommend||{}, q=s.cii||{};
+      var rate=q.projected_rating;
+      var rateCls=rate?('r'+String(rate).charAt(0).toUpperCase()):'';
+      var dc=r.delta_cost_usd_day;
+      var dcCls=(dc===null||dc===undefined)?'':(Number(dc)<0?'down':'up');
+      var bind=BIND[r.binding_constraint]||esc(r.binding_constraint);
+      var confCls=CLS[r.confidence]||'b-md';
+      var noRec=(r.rpm===null||r.rpm===undefined);
+      var notes=(s.notes&&s.notes.length)?('<ul>'+s.notes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'):'';
+
+      html+='<div class="card">'+
+        '<div class="chead"><div><div class="cname">'+esc(s.name)+'</div>'+
+        '<div class="csub">'+esc(s.type_group)+' ｜ '+esc(v.status)+'</div></div>'+
+        '<span class="badge '+confCls+'">'+(noRec?'样本不足':'置信 '+esc(r.confidence))+'</span></div>'+
+
+        '<div class="voy">航段 '+esc(v.from)+' → '+esc(v.to)+' ｜ '+int(v.dist_nm)+' nm ｜ 货量 '+int(v.cargo_t)+' t</div>'+
+
+        '<div class="grid">'+
+          '<div class="col"><div class="col-h">当前</div>'+
+            '<div class="metric"><span>转速</span><b>'+n(c.rpm,1)+' rpm</b></div>'+
+            '<div class="metric"><span>航速 SOG</span><b>'+n(c.sog_kn,2)+' kn</b></div>'+
+            '<div class="metric"><span>日耗</span><b>'+n(c.foc_t_day,1)+' t</b></div>'+
+          '</div>'+
+          '<div class="col rec"><div class="col-h">建议</div>'+
+            '<div class="metric"><span>转速</span><b>'+n(r.rpm,1)+' rpm</b></div>'+
+            '<div class="metric"><span>航速 SOG</span><b>'+n(r.sog_kn,2)+' kn</b></div>'+
+            '<div class="metric"><span>日耗</span><b>'+n(r.foc_t_day,1)+' t</b></div>'+
+            (noRec?'<div style="font-size:12px;color:var(--red);margin-top:4px">样本不足，暂不调整</div>':'')+
+          '</div>'+
+        '</div>'+
+
+        '<div class="row"><span class="k">约束</span><b>'+bind+'</b>'+
+          '<span class="k cost-only">日成本差</span><b class="cost cost-only '+dcCls+'">'+ (dcCls? (Number(dc)>0?'+':'')+int(dc):DASH) +' USD</b>'+
+        '</div>'+
+
+        '<div class="cii">'+
+          '<span>YTD AER <b>'+n(q.ytd_aer,3)+'</b></span>'+
+          '<span>要求 <b>'+n(q.required,3)+'</b></span>'+
+          '<span>余量 <b>'+n(q.margin_pct,1)+'%</b></span>'+
+          '<span>预算用 <b>'+n(q.budget_used_pct,1)+'%</b></span>'+
+          '<span>预测等级 <b class="'+rateCls+'">'+(rate?esc(rate):DASH)+'</b></span>'+
+        '</div>'+
+
+        '<div class="notes">'+notes+'</div>'+
+        '<div class="concl"><div class="a">'+esc(r.action)+'</div><div class="r">'+esc(r.reason)+'</div></div>'+
+      '</div>';
+    });
+    document.getElementById('cards').innerHTML=html;
+  }
+
+  var inline=JSON.parse(document.getElementById('inline-data').textContent);
+  render(inline);
+  fetch('data/speed_decision.json').then(function(x){return x.ok?x.json():null;})
+    .then(function(d){ if(d) render(d); }).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+ "generated": "2026-11-28 21:22",
+ "version": "v2-live",
+ "inputs": {
+  "fuel_price_hsfo": 596.5,
+  "fuel_price_vlsfo": null,
+  "hire_usd_day": 42000.0,
+  "hire_source": "测试值",
+  "freight_tightness": "—",
+  "price_date": "Nov 26"
+ },
+ "ships": [
+  {
+   "name": "WINNING AMBITION",
+   "type_group": "325K",
+   "voyage": {
+    "from": "PORT DE BOKE",
+    "to": "YANTAI",
+    "dist_nm": 11500,
+    "cargo_t": 324949.0,
+    "status": "Laden"
+   },
+   "current": {
+    "rpm": 47.1,
+    "sog_kn": 10.97,
+    "foc_t_day": 45.1
+   },
+   "recommend": {
+    "action": "维持当前",
+    "reason": "样本 3 天｜维持当前",
+    "rpm": 44.0,
+    "sog_kn": 11.13,
+    "foc_t_day": 37.0,
+    "binding_constraint": "economic",
+    "delta_cost_usd_day": null,
+    "confidence": "中"
+   },
+   "cii": {
+    "ytd_aer": 1.553,
+    "required": 1.575,
+    "margin_pct": 1.4,
+    "projected_rating": "C",
+    "budget_used_pct": null
+   },
+   "notes": [
+    "SOG 含流影响未扣除"
+   ]
+  },
+  {
+   "name": "WINNING DEVOTION",
+   "type_group": "325K",
+   "voyage": {
+    "from": "PORT DE BOKE",
+    "to": "YANTAI",
+    "dist_nm": 11500,
+    "cargo_t": 325000.0,
+    "status": "Ballast"
+   },
+   "current": {
+    "rpm": 45.5,
+    "sog_kn": 11.93,
+    "foc_t_day": 33.7
+   },
+   "recommend": {
+    "action": "样本不足，暂不调整",
+    "reason": "样本 3 天｜样本不足，暂不调整",
+    "rpm": 45.0,
+    "sog_kn": 12.33,
+    "foc_t_day": 32.6,
+    "binding_constraint": "economic",
+    "delta_cost_usd_day": null,
+    "confidence": "中"
+   },
+   "cii": {
+    "ytd_aer": 1.155,
+    "required": 1.575,
+    "margin_pct": 26.7,
+    "projected_rating": "A",
+    "budget_used_pct": null
+   },
+   "notes": [
+    "SOG 含流影响未扣除"
+   ]
+  },
+  {
+   "name": "WINNING BRAVE",
+   "type_group": "325K",
+   "voyage": {
+    "from": "PORT DE BOKE",
+    "to": "YANTAI",
+    "dist_nm": 11500,
+    "cargo_t": 324965.0,
+    "status": "Ballast"
+   },
+   "current": {
+    "rpm": 47.0,
+    "sog_kn": 13.17,
+    "foc_t_day": 40.8
+   },
+   "recommend": {
+    "action": "维持当前",
+    "reason": "样本 2 天｜维持当前",
+    "rpm": 47.0,
+    "sog_kn": 12.91,
+    "foc_t_day": 35.9,
+    "binding_constraint": "economic",
+    "delta_cost_usd_day": null,
+    "confidence": "低"
+   },
+   "cii": {
+    "ytd_aer": 1.664,
+    "required": 1.575,
+    "margin_pct": -5.6,
+    "projected_rating": "C",
+    "budget_used_pct": null
+   },
+   "notes": [
+    "SOG 含流影响未扣除"
+   ]
+  },
+  {
+   "name": "WINNING CREATION",
+   "type_group": "325K",
+   "voyage": {
+    "from": "PORT DE BOKE",
+    "to": "YANTAI",
+    "dist_nm": 11500,
+    "cargo_t": 324984.0,
+    "status": "Laden"
+   },
+   "current": {
+    "rpm": 51.3,
+    "sog_kn": 11.88,
+    "foc_t_day": 50.2
+   },
+   "recommend": {
+    "action": "维持当前",
+    "reason": "样本 2 天｜维持当前",
+    "rpm": 50.0,
+    "sog_kn": 12.02,
+    "foc_t_day": 49.23,
+    "binding_constraint": "economic",
+    "delta_cost_usd_day": null,
+    "confidence": "低"
+   },
+   "cii": {
+    "ytd_aer": 1.503,
+    "required": 1.575,
+    "margin_pct": 4.6,
+    "projected_rating": "C",
+    "budget_used_pct": null
+   },
+   "notes": [
+    "SOG 含流影响未扣除"
+   ]
+  }
+ ]
+}

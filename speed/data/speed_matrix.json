@@ -1,0 +1,223 @@
+{
+ "generated": "2026-11-28 21:22",
+ "ship": "WINNING AMBITION",
+ "condition": "Laden",
+ "dist_nm": 11500,
+ "dwt": 324949.0,
+ "kr_ratios": [
+  26000,
+  34000,
+  42000,
+  50000,
+  58000
+ ],
+ "prices": [
+  450,
+  520,
+  596.5,
+  680,
+  760
+ ],
+ "cells": [
+  {
+   "hire": 26000,
+   "price": 450,
+   "best_rpm": 44.0,
+   "usd_per_t": 5.651,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 26000,
+   "price": 520,
+   "best_rpm": 42.0,
+   "usd_per_t": 5.974,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 26000,
+   "price": 596.5,
+   "best_rpm": 42.0,
+   "usd_per_t": 6.327,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 26000,
+   "price": 680,
+   "best_rpm": 42.0,
+   "usd_per_t": 6.713,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 26000,
+   "price": 760,
+   "best_rpm": 42.0,
+   "usd_per_t": 7.082,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 34000,
+   "price": 450,
+   "best_rpm": 44.0,
+   "usd_per_t": 6.711,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 34000,
+   "price": 520,
+   "best_rpm": 44.0,
+   "usd_per_t": 7.054,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 34000,
+   "price": 596.5,
+   "best_rpm": 42.0,
+   "usd_per_t": 7.427,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 34000,
+   "price": 680,
+   "best_rpm": 42.0,
+   "usd_per_t": 7.812,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 34000,
+   "price": 760,
+   "best_rpm": 42.0,
+   "usd_per_t": 8.182,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 42000,
+   "price": 450,
+   "best_rpm": 44.0,
+   "usd_per_t": 7.77,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 42000,
+   "price": 520,
+   "best_rpm": 44.0,
+   "usd_per_t": 8.114,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 42000,
+   "price": 596.5,
+   "best_rpm": 44.0,
+   "usd_per_t": 8.489,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 42000,
+   "price": 680,
+   "best_rpm": 44.0,
+   "usd_per_t": 8.898,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 42000,
+   "price": 760,
+   "best_rpm": 42.0,
+   "usd_per_t": 9.281,
+   "n_days": 1,
+   "sog_kn": 10.73
+  },
+  {
+   "hire": 50000,
+   "price": 450,
+   "best_rpm": 44.0,
+   "usd_per_t": 8.83,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 50000,
+   "price": 520,
+   "best_rpm": 44.0,
+   "usd_per_t": 9.173,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 50000,
+   "price": 596.5,
+   "best_rpm": 44.0,
+   "usd_per_t": 9.548,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 50000,
+   "price": 680,
+   "best_rpm": 44.0,
+   "usd_per_t": 9.958,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 50000,
+   "price": 760,
+   "best_rpm": 44.0,
+   "usd_per_t": 10.35,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 58000,
+   "price": 450,
+   "best_rpm": 44.0,
+   "usd_per_t": 9.89,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 58000,
+   "price": 520,
+   "best_rpm": 44.0,
+   "usd_per_t": 10.233,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 58000,
+   "price": 596.5,
+   "best_rpm": 44.0,
+   "usd_per_t": 10.608,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 58000,
+   "price": 680,
+   "best_rpm": 44.0,
+   "usd_per_t": 11.018,
+   "n_days": 3,
+   "sog_kn": 11.13
+  },
+  {
+   "hire": 58000,
+   "price": 760,
+   "best_rpm": 44.0,
+   "usd_per_t": 11.41,
+   "n_days": 3,
+   "sog_kn": 11.13
+  }
+ ]
+}

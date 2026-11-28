@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日航速与油耗卡 2026-11-28</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #f5f6f8; color: #1a1a1a; padding: 12px; max-width: 640px;
+         margin: 0 auto; }
+  .card { background: #fff; border-radius: 10px; padding: 14px 16px;
+          box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  h1 { font-size: 16px; margin-bottom: 4px; }
+  .date { color: #666; font-size: 12px; margin-bottom: 10px; }
+  h2 { font-size: 13px; margin: 12px 0 6px; color: #0056b3; }
+  .conclusion { background: #eef4fb; border-left: 3px solid #0056b3;
+                padding: 8px 10px; font-size: 13px; line-height: 1.5;
+                border-radius: 0 6px 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: 6px 6px; text-align: left; }
+  th { color: #555; font-weight: 600; background: #fafafa; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.empty { color: #999; text-align: center; }
+  .rate-e { color: #c0392b; font-weight: 700; }
+  .rate-d { color: #d68910; font-weight: 700; }
+  .footer { margin-top: 12px; font-size: 11px; color: #888;
+            border-top: 1px dashed #ddd; padding-top: 8px; }
+  body.captain .cost { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>每日航速与油耗卡</h1>
+  <div class="date">2026-11-28</div>
+
+  <h2>① 今日结论</h2>
+  <div class="conclusion">转速建议：1 艘需调整 / 3 艘维持；油耗异常：跳变 —、池化 —、漂移 —、近限 — —— 未见异常</div>
+
+  <h2>② 转速建议</h2>
+  <table>
+    <tr><th>船</th><th>载态</th><th class="num">建议转速</th>
+        <th class="num">变化(kn)</th><th>置信</th></tr>
+    <tr><td>WINNING AMBITION</td><td>Laden</td><td class='num'>44.0</td><td class='num'>0.16</td><td>中</td></tr><tr><td>WINNING DEVOTION</td><td>Ballast</td><td class='num'>45.0</td><td class='num'>0.40</td><td>中</td></tr><tr><td>WINNING BRAVE</td><td>Ballast</td><td class='num'>47.0</td><td class='num'>-0.26</td><td>低</td></tr><tr><td>WINNING CREATION</td><td>Laden</td><td class='num'>50.0</td><td class='num'>0.14</td><td>低</td></tr>
+  </table>
+
+  <h2>③ 油耗异常</h2>
+  <table>
+    <tr><th>船</th><th>日期</th><th>现象</th></tr>
+    <tr><td colspan='3' class='empty'>无</td></tr>
+  </table>
+
+  <h2>④ CII 提醒</h2>
+  <table>
+    <tr><th>船</th><th>评级</th><th class="num">余量%</th></tr>
+    <tr><td>WINNING AMBITION</td><td>C</td><td class='num'>1.4%</td></tr><tr><td>WINNING BRAVE</td><td>C</td><td class='num'>-5.6%</td></tr><tr><td>WINNING CREATION</td><td>C</td><td class='num'>4.6%</td></tr>
+  </table>
+
+  <div class="footer">
+    <span class="cost">油价 596.5（Nov 26）｜租金 42000（测试值）｜口径 SOG/全船油耗</span>
+    <span class="no-cost">口径 SOG/全船油耗</span>
+  </div>
+</div>
+<script>
+  // ?view=captain → 船长版：隐藏成本（油价/租金），仅保留口径行
+  if (new URLSearchParams(window.location.search).get("view") === "captain") {
+    document.body.classList.add("captain");
+  }
+</script>
+</body>
+</html>

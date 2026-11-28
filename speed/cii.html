@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CII 看板 · 测试版</title>
+<style>
+:root{--bg:#f5f6f7;--card:#fff;--line:#e3e5e7;--ink:#1f2328;--muted:#6b7280;--blue:#185fa5;--blue-bg:#e6f1fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+h1{font-size:18px;font-weight:600;margin:0 0 2px}
+.meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.caliber{font-size:12px;color:#854f0b;background:#faeeda;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+select,input[type=search]{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-bottom:12px}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sbox .l{font-size:12px;color:var(--muted)}
+.sbox .v{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:8px 8px;border-bottom:1px solid #f0f1f2;white-space:nowrap}
+tbody tr:hover{background:#f8fafb}
+.rate{display:inline-block;min-width:22px;text-align:center;padding:1px 7px;border-radius:9px;font-weight:600;font-size:12px}
+.rA,.rB{background:#e1f5ee;color:#0f6e56}
+.rC{background:#faeeda;color:#854f0b}
+.rD{background:#faece7;color:#993c1d}
+.rE{background:#fcebeb;color:#a32d2d}
+.rNone{background:#eceef0;color:#9ca3af}
+.over{color:#a32d2d;font-weight:600}
+.todo{color:#9ca3af}
+.warnrow{background:#fff7f6}
+.badge{display:inline-block;font-size:10px;color:#a32d2d;border:1px solid #a32d2d;border-radius:6px;padding:0 4px;margin-left:5px;vertical-align:1px}
+.sec{font-size:13px;font-weight:600;color:#a32d2d;margin:16px 0 8px}
+.note{font-size:12px;color:var(--muted);background:#fafbfb;border-radius:7px;padding:9px 11px;margin-top:10px;line-height:1.7}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CII 看板</h1>
+  <div class="meta" id="meta"></div>
+  <div class="caliber" id="caliber"></div>
+
+  <div class="stat" id="stat"></div>
+
+  <div class="tools">
+    <label>部门 <select id="fDept"><option value="">全部</option></select></label>
+    <label>评级 <select id="fRate"><option value="">全部</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option value="待补">待补</option></select></label>
+    <label>排序 <select id="fSort"><option value="aer_desc">AER 高→低</option><option value="aer_asc">AER 低→高</option><option value="name">船名</option></select></label>
+    <input type="search" id="fName" placeholder="搜索船名">
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>船名</th><th>部门</th><th class="num">DWT</th>
+        <th class="num">YTD AER</th><th class="num">要求值</th><th class="num">余量 %</th><th class="num">预算已用 %</th><th>推算评级</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div id="alerts"></div>
+
+  <div class="note">
+    数据来源：mini T-20261128-01 附件 03_cii_dashboard_full.json（65 船真实 YTD，2026-11-28 16:56）<br>
+    口径：YTD 2026（SMIS 1–8月 + 午报 8/19起）；评级按 IMO 参考线计算，非船级社正式评级<br>
+    AER = 全船 CO₂（主机+副机+锅炉，不含滑油） ÷ (DWT × 里程) ｜ 碳系数 HFO 3.114 / LFO 3.151 / MGO 3.206<br>
+    余量 % 为负 = 超标（红色）；D / E 级加落级预警角标 ｜ 缺数显示「—」，不推算、不填常见值 ｜ 部门缺失显示「未分配」
+  </div>
+  <div class="foot">只读展示，不算数、不写库、不登录改造 ｜ 测试版，先内部用</div>
+</div>
+
+<script type="application/json" id="inline-data">
+{
+ "generated": "2026-11-28 16:56",
+ "period": "2026-01-01 ~ 2026-11-28",
+ "note": "YTD 2026（SMIS 1-8月 + 午报 8/19起）；评级为按 IMO 参考线计算，非船级社正式评级",
+ "ships": [
+  {
+   "name": "WINNING RICH",
+   "dept": "二部",
+   "dwt": 179221.0,
+   "ytd_aer": 2.866,
+   "required": 2.281,
+   "margin_pct": -25.6,
+   "projected_rating": "E",
+   "budget_used_pct": 125.6
+  },
+  {
+   "name": "SUNNY LINK",
+   "dept": "三部",
+   "dwt": 176391.0,
+   "ytd_aer": 2.73,
+   "required": 2.304,
+   "margin_pct": -18.5,
+   "projected_rating": "E",
+   "budget_used_pct": 118.5
+  },
+  {
+   "name": "WINNING EXCELLENCE",
+   "dept": "三部",
+   "dwt": 229186.0,
+   "ytd_aer": 2.65,
+   "required": 1.958,
+   "margin_pct": -35.4,
+   "projected_rating": "E",
+   "budget_used_pct": 135.4
+  },
+  {
+   "name": "SUNNY NZKORE",
+   "dept": "三部",
+   "dwt": 180129.0,
+   "ytd_aer": 2.577,
+   "required": 2.274,
+   "margin_pct": -13.3,
+   "projected_rating": "D",
+   "budget_used_pct": 113.3
+  },
+  {
+   "name": "WINNING RISING",
+   "dept": "一部",
+   "dwt": 180140.0,
+   "ytd_aer": 2.564,
+   "required": 2.274,
+   "margin_pct": -12.7,
+   "projected_rating": "D",
+   "budget_used_pct": 112.7
+  },
+  {
+   "name": "SUNNY KINDIA",
+   "dept": "三部",
+   "dwt": 180182.0,
+   "ytd_aer": 2.527,
+   "required": 2.274,
+   "margin_pct": -11.1,
+   "projected_rating": "D",
+   "budget_used_pct": 111.1
+  },
+  {
+   "name": "SUNNY COYAH",
+   "dept": "二部",
+   "dwt": 180201.0,
+   "ytd_aer": 2.513,
+   "required": 2.273,
+   "margin_pct": -10.6,
+   "projected_rating": "D",
+   "budget_used_pct": 110.6
+  },
+  {
+   "name": "WINNING FAITH",
+   "dept": "二部",
+   "dwt": 180310.0,
+   "ytd_aer": 2.5,
+   "required": 2.273,
+   "margin_pct": -10.0,
+   "projected_rating": "D",
+   "budget_used_pct": 110.0
+  },
+  {
+   "name": "WINNING PEACE",
+   "dept": "二部",
+   "dwt": 180725.0,
+   "ytd_aer": 2.5,
+   "required": 2.269,
+   "margin_pct": -10.2,
+   "projected_rating": "D",
+   "budget_used_pct": 110.2
+  },
+  {
+   "name": "WINNING ENDURANCE",
+   "dept": "一部",
+   "dwt": 170578.0,
+   "ytd_aer": 2.495,
+   "required": 2.352,
+   "margin_pct": -6.1,
+   "projected_rating": "D",
+   "budget_used_pct": 106.1
+  },
+  {
+   "name": "WINNING SPIRIT",
+   "dept": "二部",
+   "dwt": 179213.0,
+   "ytd_aer": 2.495,
+   "required": 2.281,
+   "margin_pct": -9.4,
+   "projected_rating": "D",
+   "budget_used_pct": 109.4
+  },
+  {
+   "name": "WINNING PRIDE",
+   "dept": "三部",
+   "dwt": 176890.0,
+   "ytd_aer": 2.492,
+   "required": 2.3,
+   "margin_pct": -8.3,
+   "projected_rating": "D",
+   "budget_used_pct": 108.3
+  },
+  {
+   "name": "WINNING BROTHER",
+   "dept": "一部",
+   "dwt": 184887.0,
+   "ytd_aer": 2.489,
+   "required": 2.237,
+   "margin_pct": -11.2,
+   "projected_rating": "D",
+   "budget_used_pct": 111.2
+  },
+  {
+   "name": "SUNNY BEYLA",
+   "dept": "一部",
+   "dwt": 180201.0,
+   "ytd_aer": 2.473,
+   "required": 2.273,
+   "margin_pct": -8.8,
+   "projected_rating": "D",
+   "budget_used_pct": 108.8
+  },
+  {
+   "name": "WINNING DILIGENCE",
+   "dept": "一部",
+   "dwt": 180277.0,
+   "ytd_aer": 2.458,
+   "required": 2.273,
+   "margin_pct": -8.2,
+   "projected_rating": "D",
+   "budget_used_pct": 108.2
+  },
+  {
+   "name": "SUNNY SKY",
+   "dept": "三部",
+   "dwt": 180000.0,
+   "ytd_aer": 2.449,
+   "required": 2.275,
+   "margin_pct": -7.6,
+   "projected_rating": "D",
+   "budget_used_pct": 107.6
+  },
+  {
+   "name": "WINNING CONFIDENCE",
+   "dept": "一部",
+   "dwt": 180265.0,
+   "ytd_aer": 2.439,
+   "required": 2.273,
+   "margin_pct": -7.3,
+   "projected_rating": "D",
+   "budget_used_pct": 107.3
+  },
+  {
+   "name": "SUNNY SIGUIRI",
+   "dept": "二部",
+   "dwt": 206312.0,
+   "ytd_aer": 2.436,
+   "required": 2.09,
+   "margin_pct": -16.6,
+   "projected_rating": "D",
+   "budget_used_pct": 116.6
+  },
+  {
+   "name": "SUNNY CONAKRY",
+   "dept": "三部",
+   "dwt": 180181.0,
+   "ytd_aer": 2.421,
+   "required": 2.274,
+   "margin_pct": -6.5,
+   "projected_rating": "D",
+   "budget_used_pct": 106.5
+  },
+  {
+   "name": "SUNNY BOFFA",
+   "dept": "二部",
+   "dwt": 172565.0,
+   "ytd_aer": 2.419,
+   "required": 2.335,
+   "margin_pct": -3.6,
+   "projected_rating": "C",
+   "budget_used_pct": 103.6
+  },
+  {
+   "name": "WINNING JOY",
+   "dept": "四部",
+   "dwt": 205940.0,
+   "ytd_aer": 2.405,
+   "required": 2.092,
+   "margin_pct": -15.0,
+   "projected_rating": "D",
+   "budget_used_pct": 115.0
+  },
+  {
+   "name": "WINNING MISSION",
+   "dept": "二部",
+   "dwt": 181371.0,
+   "ytd_aer": 2.398,
+   "required": 2.264,
+   "margin_pct": -5.9,
+   "projected_rating": "C",
+   "budget_used_pct": 105.9
+  },
+  {
+   "name": "SUNNY FRIA",
+   "dept": "一部",
+   "dwt": 177003.0,
+   "ytd_aer": 2.392,
+   "required": 2.299,
+   "margin_pct": -4.0,
+   "projected_rating": "C",
+   "budget_used_pct": 104.0
+  },
+  {
+   "name": "SUNNY STAR",
+   "dept": "四部",
+   "dwt": 179843.0,
+   "ytd_aer": 2.39,
+   "required": 2.276,
+   "margin_pct": -5.0,
+   "projected_rating": "C",
+   "budget_used_pct": 105.0
+  },
+  {
+   "name": "SUNNY SAILOR",
+   "dept": "二部",
+   "dwt": 180176.0,
+   "ytd_aer": 2.373,
+   "required": 2.274,
+   "margin_pct": -4.4,
+   "projected_rating": "C",
+   "budget_used_pct": 104.4
+  },
+  {
+   "name": "WINNING INTEGRITY",
+   "dept": "二部",
+   "dwt": 181501.0,
+   "ytd_aer": 2.332,
+   "required": 2.263,
+   "margin_pct": -3.1,
+   "projected_rating": "C",
+   "budget_used_pct": 103.1
+  },
+  {
+   "name": "WINNING LOYALTY",
+   "dept": "一部",
+   "dwt": 180310.0,
+   "ytd_aer": 2.302,
+   "required": 2.273,
+   "margin_pct": -1.3,
+   "projected_rating": "C",
+   "budget_used_pct": 101.3
+  },
+  {
+   "name": "SUNNY LABE",
+   "dept": "二部",
+   "dwt": 203248.0,
+   "ytd_aer": 2.292,
+   "required": 2.109,
+   "margin_pct": -8.7,
+   "projected_rating": "D",
+   "budget_used_pct": 108.7
+  },
+  {
+   "name": "WINNING KINDNESS",
+   "dept": "二部",
+   "dwt": 176924.0,
+   "ytd_aer": 2.287,
+   "required": 2.299,
+   "margin_pct": 0.6,
+   "projected_rating": "C",
+   "budget_used_pct": 99.4
+  },
+  {
+   "name": "SUNNY RIVER",
+   "dept": "二部",
+   "dwt": 207923.0,
+   "ytd_aer": 2.278,
+   "required": 2.08,
+   "margin_pct": -9.6,
+   "projected_rating": "D",
+   "budget_used_pct": 109.6
+  },
+  {
+   "name": "SUNNY FARANAH",
+   "dept": "三部",
+   "dwt": 203185.0,
+   "ytd_aer": 2.264,
+   "required": 2.11,
+   "margin_pct": -7.3,
+   "projected_rating": "D",
+   "budget_used_pct": 107.3
+  },
+  {
+   "name": "WINNING NATURE",
+   "dept": "二部",
+   "dwt": 181387.0,
+   "ytd_aer": 2.262,
+   "required": 2.264,
+   "margin_pct": 0.1,
+   "projected_rating": "C",
+   "budget_used_pct": 99.9
+  },
+  {
+   "name": "SUNNY BOKE",
+   "dept": "四部",
+   "dwt": 172498.0,
+   "ytd_aer": 2.261,
+   "required": 2.336,
+   "margin_pct": 3.2,
+   "projected_rating": "C",
+   "budget_used_pct": 96.8
+  },
+  {
+   "name": "SUNNY KALOUM",
+   "dept": "一部",
+   "dwt": 208014.0,
+   "ytd_aer": 2.253,
+   "required": 2.079,
+   "margin_pct": -8.3,
+   "projected_rating": "D",
+   "budget_used_pct": 108.3
+  },
+  {
+   "name": "WINNING WORLD",
+   "dept": "四部",
+   "dwt": 208970.0,
+   "ytd_aer": 2.217,
+   "required": 2.073,
+   "margin_pct": -6.9,
+   "projected_rating": "D",
+   "budget_used_pct": 106.9
+  },
+  {
+   "name": "WINNING ZEPHYR",
+   "dept": "一部",
+   "dwt": 180181.0,
+   "ytd_aer": 2.212,
+   "required": 2.274,
+   "margin_pct": 2.7,
+   "projected_rating": "C",
+   "budget_used_pct": 97.3
+  },
+  {
+   "name": "WINNING ANGEL",
+   "dept": "一部",
+   "dwt": 206306.0,
+   "ytd_aer": 2.204,
+   "required": 2.09,
+   "margin_pct": -5.5,
+   "projected_rating": "C",
+   "budget_used_pct": 105.5
+  },
+  {
+   "name": "WINNING TEAM",
+   "dept": "三部",
+   "dwt": 203091.0,
+   "ytd_aer": 2.199,
+   "required": 2.11,
+   "margin_pct": -4.2,
+   "projected_rating": "C",
+   "budget_used_pct": 104.2
+  },
+  {
+   "name": "SUNNY KANKAN",
+   "dept": "二部",
+   "dwt": 203266.0,
+   "ytd_aer": 2.193,
+   "required": 2.109,
+   "margin_pct": -3.9,
+   "projected_rating": "C",
+   "budget_used_pct": 103.9
+  },
+  {
+   "name": "WINNING QUEEN",
+   "dept": "四部",
+   "dwt": 176967.0,
+   "ytd_aer": 2.179,
+   "required": 2.299,
+   "margin_pct": 5.2,
+   "projected_rating": "C",
+   "budget_used_pct": 94.8
+  },
+  {
+   "name": "WINNING WISDOM",
+   "dept": "二部",
+   "dwt": 206298.0,
+   "ytd_aer": 2.178,
+   "required": 2.09,
+   "margin_pct": -4.2,
+   "projected_rating": "C",
+   "budget_used_pct": 104.2
+  },
+  {
+   "name": "SUNNY MAMOU",
+   "dept": "三部",
+   "dwt": 206296.0,
+   "ytd_aer": 2.111,
+   "required": 2.09,
+   "margin_pct": -1.0,
+   "projected_rating": "C",
+   "budget_used_pct": 101.0
+  },
+  {
+   "name": "SUNNY KOGON",
+   "dept": "三部",
+   "dwt": 207960.0,
+   "ytd_aer": 2.111,
+   "required": 2.08,
+   "margin_pct": -1.5,
+   "projected_rating": "C",
+   "budget_used_pct": 101.5
+  },
+  {
+   "name": "SUNNY KEROUANE",
+   "dept": "二部",
+   "dwt": 207945.0,
+   "ytd_aer": 2.086,
+   "required": 2.08,
+   "margin_pct": -0.3,
+   "projected_rating": "C",
+   "budget_used_pct": 100.3
+  },
+  {
+   "name": "SUNNY DABOLA",
+   "dept": "三部",
+   "dwt": 207991.0,
+   "ytd_aer": 2.073,
+   "required": 2.079,
+   "margin_pct": 0.3,
+   "projected_rating": "C",
+   "budget_used_pct": 99.7
+  },
+  {
+   "name": "WINNING YOUTH",
+   "dept": "一部",
+   "dwt": 203195.0,
+   "ytd_aer": 2.065,
+   "required": 2.11,
+   "margin_pct": 2.1,
+   "projected_rating": "C",
+   "budget_used_pct": 97.9
+  },
+  {
+   "name": "WINNING SEA",
+   "dept": "三部",
+   "dwt": 203508.0,
+   "ytd_aer": 2.056,
+   "required": 2.108,
+   "margin_pct": 2.5,
+   "projected_rating": "C",
+   "budget_used_pct": 97.5
+  },
+  {
+   "name": "WINNING BRIGHT",
+   "dept": "一部",
+   "dwt": 206125.0,
+   "ytd_aer": 2.028,
+   "required": 2.091,
+   "margin_pct": 3.0,
+   "projected_rating": "C",
+   "budget_used_pct": 97.0
+  },
+  {
+   "name": "WINNING OCEAN",
+   "dept": "三部",
+   "dwt": 203315.0,
+   "ytd_aer": 1.996,
+   "required": 2.109,
+   "margin_pct": 5.3,
+   "projected_rating": "C",
+   "budget_used_pct": 94.7
+  },
+  {
+   "name": "WINNING UNIVERSE",
+   "dept": "三部",
+   "dwt": 203233.0,
+   "ytd_aer": 1.994,
+   "required": 2.11,
+   "margin_pct": 5.5,
+   "projected_rating": "C",
+   "budget_used_pct": 94.5
+  },
+  {
+   "name": "WINNING HOPE",
+   "dept": "一部",
+   "dwt": 209545.0,
+   "ytd_aer": 1.972,
+   "required": 2.07,
+   "margin_pct": 4.7,
+   "projected_rating": "C",
+   "budget_used_pct": 95.3
+  },
+  {
+   "name": "SUNNY MOREBAYA",
+   "dept": "二部",
+   "dwt": 203264.0,
+   "ytd_aer": 1.954,
+   "required": 2.109,
+   "margin_pct": 7.4,
+   "projected_rating": "B",
+   "budget_used_pct": 92.6
+  },
+  {
+   "name": "WINNING RESILIENCE",
+   "dept": "一部",
+   "dwt": 229069.0,
+   "ytd_aer": 1.95,
+   "required": 1.958,
+   "margin_pct": 0.4,
+   "projected_rating": "C",
+   "budget_used_pct": 99.6
+  },
+  {
+   "name": "WINNING VISION",
+   "dept": "四部",
+   "dwt": 208951.0,
+   "ytd_aer": 1.946,
+   "required": 2.073,
+   "margin_pct": 6.1,
+   "projected_rating": "B",
+   "budget_used_pct": 93.9
+  },
+  {
+   "name": "WINNING GRACE",
+   "dept": "三部",
+   "dwt": 209513.0,
+   "ytd_aer": 1.91,
+   "required": 2.07,
+   "margin_pct": 7.7,
+   "projected_rating": "B",
+   "budget_used_pct": 92.3
+  },
+  {
+   "name": "SUNNY ROUTE",
+   "dept": "一部",
+   "dwt": 203180.0,
+   "ytd_aer": 1.893,
+   "required": 2.11,
+   "margin_pct": 10.3,
+   "projected_rating": "B",
+   "budget_used_pct": 89.7
+  },
+  {
+   "name": "SUNNY KAMSAR",
+   "dept": "一部",
+   "dwt": 203200.0,
+   "ytd_aer": 1.855,
+   "required": 2.11,
+   "margin_pct": 12.1,
+   "projected_rating": "B",
+   "budget_used_pct": 87.9
+  },
+  {
+   "name": "WINNING WEALTH",
+   "dept": "一部",
+   "dwt": 229117.0,
+   "ytd_aer": 1.848,
+   "required": 1.958,
+   "margin_pct": 5.6,
+   "projected_rating": "C",
+   "budget_used_pct": 94.4
+  },
+  {
+   "name": "WINNING WAVE",
+   "dept": "四部",
+   "dwt": 207469.0,
+   "ytd_aer": 1.814,
+   "required": 2.083,
+   "margin_pct": 12.9,
+   "projected_rating": "B",
+   "budget_used_pct": 87.1
+  },
+  {
+   "name": "WINNING TIMES",
+   "dept": "三部",
+   "dwt": 207219.0,
+   "ytd_aer": 1.706,
+   "required": 2.084,
+   "margin_pct": 18.1,
+   "projected_rating": "A",
+   "budget_used_pct": 81.9
+  },
+  {
+   "name": "WINNING BRAVE",
+   "dept": "一部",
+   "dwt": 324965.0,
+   "ytd_aer": 1.664,
+   "required": 1.575,
+   "margin_pct": -5.6,
+   "projected_rating": "C",
+   "budget_used_pct": 105.6
+  },
+  {
+   "name": "WINNING AMBITION",
+   "dept": "二部",
+   "dwt": 324949.0,
+   "ytd_aer": 1.553,
+   "required": 1.575,
+   "margin_pct": 1.4,
+   "projected_rating": "C",
+   "budget_used_pct": 98.6
+  },
+  {
+   "name": "WINNING CREATION",
+   "dept": "三部",
+   "dwt": 324984.0,
+   "ytd_aer": 1.503,
+   "required": 1.575,
+   "margin_pct": 4.6,
+   "projected_rating": "C",
+   "budget_used_pct": 95.4
+  },
+  {
+   "name": "WINNING DEVOTION",
+   "dept": "二部",
+   "dwt": 325000.0,
+   "ytd_aer": 1.155,
+   "required": 1.575,
+   "margin_pct": 26.7,
+   "projected_rating": "A",
+   "budget_used_pct": 73.3
+  },
+  {
+   "name": "WINNING PROGRESS",
+   "dept": "一部",
+   "dwt": 179166.0,
+   "ytd_aer": 0.04,
+   "required": 2.282,
+   "margin_pct": 98.3,
+   "projected_rating": "A",
+   "budget_used_pct": 1.7
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+  function esc(s){return (s===undefined||s===null||s==='')?'—':String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function n(v,d){return (v===undefined||v===null||v==='')?'<span class="todo">—</span>':Number(v).toFixed(d);}
+  function rateHtml(r,proj){
+    if(!r) return '<span class="rate rNone">—</span>';
+    var k=String(r).charAt(0).toUpperCase();
+    var h='<span class="rate r'+k+'">'+esc(r)+'</span>';
+    if(proj&&(k==='D'||k==='E')) h+='<span class="badge">落级预警</span>';
+    return h;
+  }
+  function norm(s){
+    return {
+      name:s.name, dept:s.dept||'未分配', dwt:s.dwt,
+      aer:(s.ytd_aer!==undefined)?s.ytd_aer:s.aer,
+      required:s.required,
+      margin:(s.margin_pct!==undefined)?s.margin_pct:null,
+      budget:(s.budget_used_pct!==undefined)?s.budget_used_pct:null,
+      rating:(s.projected_rating!==undefined)?s.projected_rating:(s.rating||'')
+    };
+  }
+  function render(d){
+    if(!d||!Array.isArray(d.ships)){
+      document.getElementById('rows').innerHTML='<tr><td colspan="8" class="empty">数据格式不符：缺少 ships 数组，不渲染猜测数据。</td></tr>';return;
+    }
+    document.getElementById('meta').textContent='生成 '+esc(d.generated)+' ｜ 共 '+d.ships.length+' 艘 ｜ '+esc(d.note||'');
+    document.getElementById('caliber').textContent='口径：YTD 2026（SMIS 1–8月 + 午报 8/19起）；评级按 IMO 参考线计算，非船级社正式评级';
+    var ships=d.ships.map(norm);
+
+    var depts={}; ships.forEach(function(s){depts[s.dept]=1;});
+    var sel=document.getElementById('fDept');
+    Object.keys(depts).sort().forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+
+    var cnt={A:0,B:0,C:0,D:0,E:0,None:0};
+    ships.forEach(function(s){var k=s.rating?String(s.rating).charAt(0).toUpperCase():'None'; if(cnt[k]!==undefined)cnt[k]++;});
+    document.getElementById('stat').innerHTML=
+      '<div class="sbox"><div class="l">船舶总数</div><div class="v">'+ships.length+'</div></div>'+
+      ['A','B','C','D','E'].map(function(k){return '<div class="sbox"><div class="l">'+k+' 级</div><div class="v">'+cnt[k]+'</div></div>';}).join('');
+
+    var alerts=ships.filter(function(s){return s.rating&&(String(s.rating).toUpperCase()==='D'||String(s.rating).toUpperCase()==='E');})
+      .sort(function(a,b){return (a.aer===null||b.aer===null)?0:b.aer-a.aer;});
+    document.getElementById('alerts').innerHTML = alerts.length ?
+      ('<div class="sec">落级预警：D / E 级船舶（'+alerts.length+' 艘）</div><div class="card"><table><thead><tr><th>船名</th><th>部门</th><th class="num">AER</th><th class="num">要求值</th><th class="num">余量 %</th><th class="num">预算已用 %</th><th>评级</th><th>建议动作</th></tr></thead><tbody>'+
+       alerts.map(function(s){var m=(s.margin===null)?'<span class="todo">—</span>':('<span class="'+(s.margin<0?'over':'')+'">'+n(s.margin,1)+'</span>');
+         return '<tr class="warnrow"><td>'+esc(s.name)+'</td><td>'+esc(s.dept)+'</td><td class="num">'+n(s.aer,3)+'</td><td class="num">'+n(s.required,3)+'</td><td class="num">'+m+'</td><td class="num">'+n(s.budget,1)+'</td><td>'+rateHtml(s.rating,true)+'</td><td>核算剩余碳预算，必要时压速并列入水下清洗评估</td></tr>';}).join('')+
+       '</tbody></table></div>') : '';
+
+    function draw(){
+      var fd=sel.value, fr=document.getElementById('fRate').value,
+          fs=document.getElementById('fSort').value, fn=document.getElementById('fName').value.trim().toUpperCase();
+      var list=ships.filter(function(s){
+        if(fd && s.dept!==fd) return false;
+        var rk=s.rating?String(s.rating).charAt(0).toUpperCase():'待补';
+        if(fr && rk!==fr) return false;
+        if(fn && s.name.toUpperCase().indexOf(fn)<0) return false;
+        return true;
+      });
+      list.sort(function(a,b){
+        if(fs==='name') return a.name.localeCompare(b.name);
+        var av=(typeof a.aer==='number')?a.aer:(fs==='aer_asc'?Infinity:-Infinity);
+        var bv=(typeof b.aer==='number')?b.aer:(fs==='aer_asc'?Infinity:-Infinity);
+        return fs==='aer_asc'?av-bv:bv-av;
+      });
+      var html='';
+      list.forEach(function(s){
+        var mHtml=(s.margin===null)?'<span class="todo">—</span>':('<span class="'+(s.margin<0?'over':'')+'">'+n(s.margin,1)+'</span>');
+        var bHtml=(s.budget===null)?'<span class="todo">—</span>':('<span class="'+(s.budget>100?'over':'')+'">'+n(s.budget,1)+'</span>');
+        html+='<tr><td>'+esc(s.name)+'</td><td>'+esc(s.dept)+'</td><td class="num">'+n(s.dwt,0)+'</td>'+
+          '<td class="num">'+n(s.aer,3)+'</td><td class="num">'+n(s.required,3)+'</td><td class="num">'+mHtml+'</td><td class="num">'+bHtml+'</td><td>'+rateHtml(s.rating,true)+'</td></tr>';
+      });
+      document.getElementById('rows').innerHTML=html||'<tr><td colspan="8" class="empty">无匹配船舶</td></tr>';
+    }
+    ['fDept','fRate','fSort'].forEach(function(id){document.getElementById(id).addEventListener('change',draw);});
+    document.getElementById('fName').addEventListener('input',draw);
+    draw();
+  }
+  var inline=JSON.parse(document.getElementById('inline-data').textContent);
+  render(inline);
+  fetch('data/cii_dashboard.json').then(function(x){return x.ok?x.json():null;}).then(function(d){if(d)render(d);}).catch(function(){});
+})();
+</script>
+</body>
+</html>

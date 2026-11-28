@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CII D/E 整改看板 · 测试版</title>
+<style>
+:root{--bg:#f5f6f7;--card:#fff;--line:#e3e5e7;--ink:#1f2328;--muted:#6b7280;--blue:#185fa5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:18px;font-weight:600;margin:0 0 2px}
+.meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.caliber{font-size:12px;color:#854f0b;background:#faeeda;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+select,input[type=search]{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+label.chk{display:flex;align-items:center;gap:5px;font-size:13px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sbox .l{font-size:12px;color:var(--muted)}
+.sbox .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.sbox.d .v{color:#c26a1b}.sbox.e .v{color:#a32d2d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:980px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:8px 8px;border-bottom:1px solid #f0f1f2;white-space:nowrap}
+tbody tr:hover{background:#f8fafb}
+.rate{display:inline-block;min-width:22px;text-align:center;padding:1px 7px;border-radius:9px;font-weight:600;font-size:12px}
+.rD{background:#fdeedd;color:#c26a1b}
+.rE{background:#fcebeb;color:#a32d2d}
+.gap{font-weight:600}
+.gap.big{color:#a32d2d;font-weight:700}
+.rowE{background:#fdf3f2}
+.rowD{background:#fffaf3}
+.todo{color:#9ca3af}
+.note{font-size:12px;color:var(--muted);background:#fafbfb;border-radius:7px;padding:9px 11px;margin-top:10px;line-height:1.7}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CII D/E 整改看板</h1>
+  <div class="meta" id="meta"></div>
+  <div class="caliber">口径：YTD 2026（SMIS 1–8月 + 午报 8/19起）；评级按 IMO 参考线推算，非船级社正式评级</div>
+
+  <div class="stat">
+    <div class="sbox d"><div class="l">D 级</div><div class="v" id="cd">—</div></div>
+    <div class="sbox e"><div class="l">E 级</div><div class="v" id="ce">—</div></div>
+    <div class="sbox"><div class="l">合计 / 占比</div><div class="v" id="ct">—</div></div>
+  </div>
+
+  <div class="tools">
+    <label>部门 <select id="fDept"><option value="">全部</option></select></label>
+    <label>评级 <select id="fRate"><option value="">全部</option><option>D</option><option>E</option></select></label>
+    <label class="chk"><input type="checkbox" id="fSlow">只看降速无效类</label>
+    <input type="search" id="fName" placeholder="搜索船名">
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>船名</th><th>部门</th><th class="num">DWT</th>
+        <th class="num">AER</th><th class="num">要求</th><th class="num">缺口 %</th><th class="num">等效降速 %</th>
+        <th class="num">当前 SOG</th><th class="num">航行日耗</th><th>建议动作</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    数据来源：mini T-20261128-01 附件 05_cii_de_action.json（25 艘 D/E 明细，2026-11-28 17:11）；建议动作文字照录《05_CII_DE整改建议.md》（2026-11-28 17:12）<br>
+    缺口 % = (AER − 要求) / 要求 ｜ 等效降速 % 按油耗立方关系折算 ｜ 降速无效类 = 建议动作含「不现实 / 降速无效」（E 级 3 艘 + SIGUIRI）<br>
+    缺数显示「—」，不推算、不改评级 ｜ 另见《05_CII_DE整改建议.md》第五节数据可信度提示（航行日&lt;60 天先核午报，勿据此下结论）
+  </div>
+  <div class="foot">只读展示，不算数、不写库 ｜ 测试版，独立页面便于与 CII 看板（03）A/B 对比</div>
+</div>
+
+<script type="application/json" id="inline-data">
+{
+ "generated": "2026-11-28 17:11",
+ "ships": [
+  {
+   "name": "WINNING EXCELLENCE",
+   "dept": "三部",
+   "dwt": 229186.0,
+   "days_daily": 86,
+   "smis_voyages": 0,
+   "dist_nm": 13534,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2605.8,
+    "MGO": 3.1
+   },
+   "co2_t": 8220.9,
+   "aer": 2.65,
+   "required": 1.958,
+   "rating": "E",
+   "margin_pct": -35.4,
+   "gap_pct": 35.3,
+   "need_fuel_pct": 35.3,
+   "eq_slow_pct": 9.6,
+   "avg_sog": 8.43,
+   "foc_sailing_day": 29.7,
+   "sailing_days": 69,
+   "all_days": 86,
+   "sailing_ratio": 80.2
+  },
+  {
+   "name": "WINNING RICH",
+   "dept": "二部",
+   "dwt": 179221.0,
+   "days_daily": 92,
+   "smis_voyages": 5,
+   "dist_nm": 84456,
+   "fuel_t": {
+    "HSHFO": 10172.0,
+    "LSHFO": 3447.9,
+    "MGO": 262.7
+   },
+   "co2_t": 43382.3,
+   "aer": 2.866,
+   "required": 2.281,
+   "rating": "E",
+   "margin_pct": -25.6,
+   "gap_pct": 25.6,
+   "need_fuel_pct": 25.6,
+   "eq_slow_pct": 7.3,
+   "avg_sog": 10.55,
+   "foc_sailing_day": 39.7,
+   "sailing_days": 67,
+   "all_days": 92,
+   "sailing_ratio": 72.8
+  },
+  {
+   "name": "SUNNY LINK",
+   "dept": "三部",
+   "dwt": 176391.0,
+   "days_daily": 86,
+   "smis_voyages": 0,
+   "dist_nm": 19211,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2688.5,
+    "MGO": 243.4
+   },
+   "co2_t": 9251.8,
+   "aer": 2.73,
+   "required": 2.304,
+   "rating": "E",
+   "margin_pct": -18.5,
+   "gap_pct": 18.5,
+   "need_fuel_pct": 18.5,
+   "eq_slow_pct": 5.5,
+   "avg_sog": 11.05,
+   "foc_sailing_day": 32.9,
+   "sailing_days": 73,
+   "all_days": 86,
+   "sailing_ratio": 84.9
+  },
+  {
+   "name": "SUNNY SIGUIRI",
+   "dept": "二部",
+   "dwt": 206312.0,
+   "days_daily": 94,
+   "smis_voyages": 3,
+   "dist_nm": 62802,
+   "fuel_t": {
+    "HSHFO": 9921.0,
+    "LSHFO": 184.9,
+    "MGO": 26.2
+   },
+   "co2_t": 31560.7,
+   "aer": 2.436,
+   "required": 2.09,
+   "rating": "D",
+   "margin_pct": -16.6,
+   "gap_pct": 16.6,
+   "need_fuel_pct": 16.6,
+   "eq_slow_pct": 5.0,
+   "avg_sog": 10.39,
+   "foc_sailing_day": 38.2,
+   "sailing_days": 64,
+   "all_days": 94,
+   "sailing_ratio": 68.1
+  },
+  {
+   "name": "WINNING JOY",
+   "dept": "四部",
+   "dwt": 205940.0,
+   "days_daily": 89,
+   "smis_voyages": 0,
+   "dist_nm": 19206,
+   "fuel_t": {
+    "HSHFO": 3012.8,
+    "LSHFO": 39.7,
+    "MGO": 2.2
+   },
+   "co2_t": 9513.9,
+   "aer": 2.405,
+   "required": 2.092,
+   "rating": "D",
+   "margin_pct": -15.0,
+   "gap_pct": 15.0,
+   "need_fuel_pct": 15.0,
+   "eq_slow_pct": 4.5,
+   "avg_sog": 9.92,
+   "foc_sailing_day": 37.2,
+   "sailing_days": 81,
+   "all_days": 89,
+   "sailing_ratio": 91.0
+  },
+  {
+   "name": "SUNNY NZKORE",
+   "dept": "三部",
+   "dwt": 180129.0,
+   "days_daily": 76,
+   "smis_voyages": 0,
+   "dist_nm": 15778,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2322.9,
+    "MGO": 1.8
+   },
+   "co2_t": 7325.2,
+   "aer": 2.577,
+   "required": 2.274,
+   "rating": "D",
+   "margin_pct": -13.3,
+   "gap_pct": 13.3,
+   "need_fuel_pct": 13.3,
+   "eq_slow_pct": 4.1,
+   "avg_sog": 10.91,
+   "foc_sailing_day": 37.2,
+   "sailing_days": 61,
+   "all_days": 76,
+   "sailing_ratio": 80.3
+  },
+  {
+   "name": "WINNING RISING",
+   "dept": "一部",
+   "dwt": 180140.0,
+   "days_daily": 72,
+   "smis_voyages": 0,
+   "dist_nm": 18337,
+   "fuel_t": {
+    "HSHFO": 2486.2,
+    "LSHFO": 227.7,
+    "MGO": 2.6
+   },
+   "co2_t": 8467.8,
+   "aer": 2.564,
+   "required": 2.274,
+   "rating": "D",
+   "margin_pct": -12.7,
+   "gap_pct": 12.8,
+   "need_fuel_pct": 12.8,
+   "eq_slow_pct": 3.9,
+   "avg_sog": 10.87,
+   "foc_sailing_day": 37.7,
+   "sailing_days": 72,
+   "all_days": 72,
+   "sailing_ratio": 100.0
+  },
+  {
+   "name": "WINNING BROTHER",
+   "dept": "一部",
+   "dwt": 184887.0,
+   "days_daily": 85,
+   "smis_voyages": 0,
+   "dist_nm": 20152,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2938.6,
+    "MGO": 4.1
+   },
+   "co2_t": 9272.6,
+   "aer": 2.489,
+   "required": 2.237,
+   "rating": "D",
+   "margin_pct": -11.2,
+   "gap_pct": 11.3,
+   "need_fuel_pct": 11.3,
+   "eq_slow_pct": 3.5,
+   "avg_sog": 10.93,
+   "foc_sailing_day": 38.0,
+   "sailing_days": 77,
+   "all_days": 85,
+   "sailing_ratio": 90.6
+  },
+  {
+   "name": "SUNNY KINDIA",
+   "dept": "三部",
+   "dwt": 180182.0,
+   "days_daily": 82,
+   "smis_voyages": 0,
+   "dist_nm": 17238,
+   "fuel_t": {
+    "HSHFO": 17.5,
+    "LSHFO": 2469.7,
+    "MGO": 3.7
+   },
+   "co2_t": 7848.3,
+   "aer": 2.527,
+   "required": 2.274,
+   "rating": "D",
+   "margin_pct": -11.1,
+   "gap_pct": 11.1,
+   "need_fuel_pct": 11.1,
+   "eq_slow_pct": 3.5,
+   "avg_sog": 11.11,
+   "foc_sailing_day": 37.2,
+   "sailing_days": 65,
+   "all_days": 82,
+   "sailing_ratio": 79.3
+  },
+  {
+   "name": "SUNNY COYAH",
+   "dept": "二部",
+   "dwt": 180201.0,
+   "days_daily": 88,
+   "smis_voyages": 3,
+   "dist_nm": 78547,
+   "fuel_t": {
+    "HSHFO": 11225.2,
+    "LSHFO": 51.9,
+    "MGO": 141.7
+   },
+   "co2_t": 35573.1,
+   "aer": 2.513,
+   "required": 2.273,
+   "rating": "D",
+   "margin_pct": -10.6,
+   "gap_pct": 10.6,
+   "need_fuel_pct": 10.6,
+   "eq_slow_pct": 3.3,
+   "avg_sog": 10.78,
+   "foc_sailing_day": 36.1,
+   "sailing_days": 77,
+   "all_days": 88,
+   "sailing_ratio": 87.5
+  },
+  {
+   "name": "WINNING PEACE",
+   "dept": "二部",
+   "dwt": 180725.0,
+   "days_daily": 89,
+   "smis_voyages": 2,
+   "dist_nm": 44507,
+   "fuel_t": {
+    "HSHFO": 6304.9,
+    "LSHFO": 136.2,
+    "MGO": 14.9
+   },
+   "co2_t": 20110.7,
+   "aer": 2.5,
+   "required": 2.269,
+   "rating": "D",
+   "margin_pct": -10.2,
+   "gap_pct": 10.2,
+   "need_fuel_pct": 10.2,
+   "eq_slow_pct": 3.2,
+   "avg_sog": 10.27,
+   "foc_sailing_day": 35.1,
+   "sailing_days": 65,
+   "all_days": 89,
+   "sailing_ratio": 73.0
+  },
+  {
+   "name": "WINNING FAITH",
+   "dept": "二部",
+   "dwt": 180310.0,
+   "days_daily": 93,
+   "smis_voyages": 3,
+   "dist_nm": 86044,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 12285.7,
+    "MGO": 25.3
+   },
+   "co2_t": 38793.3,
+   "aer": 2.5,
+   "required": 2.273,
+   "rating": "D",
+   "margin_pct": -10.0,
+   "gap_pct": 10.0,
+   "need_fuel_pct": 10.0,
+   "eq_slow_pct": 3.1,
+   "avg_sog": 11.1,
+   "foc_sailing_day": 36.8,
+   "sailing_days": 76,
+   "all_days": 93,
+   "sailing_ratio": 81.7
+  },
+  {
+   "name": "SUNNY RIVER",
+   "dept": "二部",
+   "dwt": 207923.0,
+   "days_daily": 89,
+   "smis_voyages": 3,
+   "dist_nm": 78994,
+   "fuel_t": {
+    "HSHFO": 11744.1,
+    "LSHFO": 225.7,
+    "MGO": 43.9
+   },
+   "co2_t": 37423.2,
+   "aer": 2.278,
+   "required": 2.08,
+   "rating": "D",
+   "margin_pct": -9.6,
+   "gap_pct": 9.5,
+   "need_fuel_pct": 9.5,
+   "eq_slow_pct": 3.0,
+   "avg_sog": 10.87,
+   "foc_sailing_day": 31.6,
+   "sailing_days": 71,
+   "all_days": 89,
+   "sailing_ratio": 79.8
+  },
+  {
+   "name": "WINNING SPIRIT",
+   "dept": "二部",
+   "dwt": 179213.0,
+   "days_daily": 97,
+   "smis_voyages": 3,
+   "dist_nm": 72175,
+   "fuel_t": {
+    "HSHFO": 10194.0,
+    "LSHFO": 121.3,
+    "MGO": 44.6
+   },
+   "co2_t": 32269.4,
+   "aer": 2.495,
+   "required": 2.281,
+   "rating": "D",
+   "margin_pct": -9.4,
+   "gap_pct": 9.4,
+   "need_fuel_pct": 9.4,
+   "eq_slow_pct": 2.9,
+   "avg_sog": 10.13,
+   "foc_sailing_day": 30.5,
+   "sailing_days": 74,
+   "all_days": 97,
+   "sailing_ratio": 76.3
+  },
+  {
+   "name": "SUNNY BEYLA",
+   "dept": "一部",
+   "dwt": 180201.0,
+   "days_daily": 80,
+   "smis_voyages": 0,
+   "dist_nm": 19164,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2485.5,
+    "MGO": 221.2
+   },
+   "co2_t": 8540.9,
+   "aer": 2.473,
+   "required": 2.273,
+   "rating": "D",
+   "margin_pct": -8.8,
+   "gap_pct": 8.8,
+   "need_fuel_pct": 8.8,
+   "eq_slow_pct": 2.8,
+   "avg_sog": 11.54,
+   "foc_sailing_day": 34.9,
+   "sailing_days": 70,
+   "all_days": 80,
+   "sailing_ratio": 87.5
+  },
+  {
+   "name": "SUNNY LABE",
+   "dept": "二部",
+   "dwt": 203248.0,
+   "days_daily": 76,
+   "smis_voyages": 3,
+   "dist_nm": 81856,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 12066.0,
+    "MGO": 34.7
+   },
+   "co2_t": 38131.2,
+   "aer": 2.292,
+   "required": 2.109,
+   "rating": "D",
+   "margin_pct": -8.7,
+   "gap_pct": 8.7,
+   "need_fuel_pct": 8.7,
+   "eq_slow_pct": 2.7,
+   "avg_sog": 10.94,
+   "foc_sailing_day": 36.5,
+   "sailing_days": 67,
+   "all_days": 76,
+   "sailing_ratio": 88.2
+  },
+  {
+   "name": "SUNNY KALOUM",
+   "dept": "一部",
+   "dwt": 208014.0,
+   "days_daily": 85,
+   "smis_voyages": 0,
+   "dist_nm": 15671,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2325.7,
+    "MGO": 4.6
+   },
+   "co2_t": 7343.0,
+   "aer": 2.253,
+   "required": 2.079,
+   "rating": "D",
+   "margin_pct": -8.3,
+   "gap_pct": 8.4,
+   "need_fuel_pct": 8.4,
+   "eq_slow_pct": 2.6,
+   "avg_sog": 9.95,
+   "foc_sailing_day": 32.2,
+   "sailing_days": 71,
+   "all_days": 85,
+   "sailing_ratio": 83.5
+  },
+  {
+   "name": "WINNING PRIDE",
+   "dept": "三部",
+   "dwt": 176890.0,
+   "days_daily": 60,
+   "smis_voyages": 0,
+   "dist_nm": 14859,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2076.8,
+    "MGO": 1.6
+   },
+   "co2_t": 6549.0,
+   "aer": 2.492,
+   "required": 2.3,
+   "rating": "D",
+   "margin_pct": -8.3,
+   "gap_pct": 8.3,
+   "need_fuel_pct": 8.3,
+   "eq_slow_pct": 2.6,
+   "avg_sog": 10.58,
+   "foc_sailing_day": 34.6,
+   "sailing_days": 60,
+   "all_days": 60,
+   "sailing_ratio": 100.0
+  },
+  {
+   "name": "WINNING DILIGENCE",
+   "dept": "一部",
+   "dwt": 180277.0,
+   "days_daily": 87,
+   "smis_voyages": 0,
+   "dist_nm": 17581,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2469.5,
+    "MGO": 2.9
+   },
+   "co2_t": 7790.7,
+   "aer": 2.458,
+   "required": 2.273,
+   "rating": "D",
+   "margin_pct": -8.2,
+   "gap_pct": 8.1,
+   "need_fuel_pct": 8.1,
+   "eq_slow_pct": 2.6,
+   "avg_sog": 11.7,
+   "foc_sailing_day": 37.3,
+   "sailing_days": 64,
+   "all_days": 87,
+   "sailing_ratio": 73.6
+  },
+  {
+   "name": "SUNNY SKY",
+   "dept": "三部",
+   "dwt": 180000.0,
+   "days_daily": 83,
+   "smis_voyages": 0,
+   "dist_nm": 17700,
+   "fuel_t": {
+    "HSHFO": 2406.8,
+    "LSHFO": 96.5,
+    "MGO": 0.9
+   },
+   "co2_t": 7801.9,
+   "aer": 2.449,
+   "required": 2.275,
+   "rating": "D",
+   "margin_pct": -7.6,
+   "gap_pct": 7.6,
+   "need_fuel_pct": 7.6,
+   "eq_slow_pct": 2.4,
+   "avg_sog": 11.14,
+   "foc_sailing_day": 35.9,
+   "sailing_days": 68,
+   "all_days": 83,
+   "sailing_ratio": 81.9
+  },
+  {
+   "name": "WINNING CONFIDENCE",
+   "dept": "一部",
+   "dwt": 180265.0,
+   "days_daily": 86,
+   "smis_voyages": 0,
+   "dist_nm": 17637,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2378.6,
+    "MGO": 80.8
+   },
+   "co2_t": 7753.8,
+   "aer": 2.439,
+   "required": 2.273,
+   "rating": "D",
+   "margin_pct": -7.3,
+   "gap_pct": 7.3,
+   "need_fuel_pct": 7.3,
+   "eq_slow_pct": 2.3,
+   "avg_sog": 11.77,
+   "foc_sailing_day": 36.3,
+   "sailing_days": 63,
+   "all_days": 86,
+   "sailing_ratio": 73.3
+  },
+  {
+   "name": "SUNNY FARANAH",
+   "dept": "三部",
+   "dwt": 203185.0,
+   "days_daily": 87,
+   "smis_voyages": 0,
+   "dist_nm": 18233,
+   "fuel_t": {
+    "HSHFO": 2603.4,
+    "LSHFO": 82.2,
+    "MGO": 6.1
+   },
+   "co2_t": 8385.6,
+   "aer": 2.264,
+   "required": 2.11,
+   "rating": "D",
+   "margin_pct": -7.3,
+   "gap_pct": 7.3,
+   "need_fuel_pct": 7.3,
+   "eq_slow_pct": 2.3,
+   "avg_sog": 10.97,
+   "foc_sailing_day": 37.8,
+   "sailing_days": 70,
+   "all_days": 87,
+   "sailing_ratio": 80.5
+  },
+  {
+   "name": "WINNING WORLD",
+   "dept": "四部",
+   "dwt": 208970.0,
+   "days_daily": 86,
+   "smis_voyages": 0,
+   "dist_nm": 19981,
+   "fuel_t": {
+    "HSHFO": 2456.0,
+    "LSHFO": 58.6,
+    "MGO": 443.9
+   },
+   "co2_t": 9255.5,
+   "aer": 2.217,
+   "required": 2.073,
+   "rating": "D",
+   "margin_pct": -6.9,
+   "gap_pct": 6.9,
+   "need_fuel_pct": 6.9,
+   "eq_slow_pct": 2.2,
+   "avg_sog": 11.16,
+   "foc_sailing_day": 32.5,
+   "sailing_days": 76,
+   "all_days": 86,
+   "sailing_ratio": 88.4
+  },
+  {
+   "name": "SUNNY CONAKRY",
+   "dept": "三部",
+   "dwt": 180181.0,
+   "days_daily": 83,
+   "smis_voyages": 0,
+   "dist_nm": 16326,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2259.6,
+    "MGO": 0.5
+   },
+   "co2_t": 7121.4,
+   "aer": 2.421,
+   "required": 2.274,
+   "rating": "D",
+   "margin_pct": -6.5,
+   "gap_pct": 6.5,
+   "need_fuel_pct": 6.5,
+   "eq_slow_pct": 2.1,
+   "avg_sog": 11.05,
+   "foc_sailing_day": 34.8,
+   "sailing_days": 63,
+   "all_days": 83,
+   "sailing_ratio": 75.9
+  },
+  {
+   "name": "WINNING ENDURANCE",
+   "dept": "一部",
+   "dwt": 170578.0,
+   "days_daily": 87,
+   "smis_voyages": 0,
+   "dist_nm": 19593,
+   "fuel_t": {
+    "HSHFO": 0.0,
+    "LSHFO": 2644.3,
+    "MGO": 2.5
+   },
+   "co2_t": 8340.3,
+   "aer": 2.495,
+   "required": 2.352,
+   "rating": "D",
+   "margin_pct": -6.1,
+   "gap_pct": 6.1,
+   "need_fuel_pct": 6.1,
+   "eq_slow_pct": 1.9,
+   "avg_sog": 11.05,
+   "foc_sailing_day": 34.7,
+   "sailing_days": 75,
+   "all_days": 87,
+   "sailing_ratio": 86.2
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+  function esc(s){return (s===undefined||s===null||s==='')?'—':String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function n(v,d){return (v===undefined||v===null||v==='')?'<span class="todo">—</span>':Number(v).toFixed(d);}
+  function rateHtml(r){
+    if(!r) return '<span class="rate" style="background:#eceef0;color:#9ca3af">—</span>';
+    var k=String(r).charAt(0).toUpperCase();
+    return '<span class="rate r'+k+'">'+esc(r)+'</span>';
+  }
+  var DATA=null;
+  function render(d){
+    if(!d||!Array.isArray(d.ships)){
+      document.getElementById('rows').innerHTML='<tr><td colspan="10" class="empty">数据格式不符：缺少 ships 数组，不渲染猜测数据。</td></tr>';return;
+    }
+    DATA=d;
+    var ships=d.ships;
+    document.getElementById('meta').textContent='生成 '+esc(d.generated)+' ｜ D/E 明细 '+ships.length+' 艘（65 艘中 D 22 / E 3）';
+    var cd=ships.filter(function(s){return s.rating==='D';}).length;
+    var ce=ships.filter(function(s){return s.rating==='E';}).length;
+    document.getElementById('cd').textContent=cd;
+    document.getElementById('ce').textContent=ce;
+    document.getElementById('ct').textContent=ships.length+'（38%）';
+
+    var depts={}; ships.forEach(function(s){var k=s.dept||'未分配';depts[k]=1;});
+    var sel=document.getElementById('fDept');
+    Object.keys(depts).sort().forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+    draw();
+  }
+  function draw(){
+    if(!DATA) return;
+    var fd=document.getElementById('fDept').value, fr=document.getElementById('fRate').value,
+        fs=document.getElementById('fSlow').checked, fn=document.getElementById('fName').value.trim().toUpperCase();
+    var list=DATA.ships.filter(function(s){
+      if(fd && (s.dept||'未分配')!==fd) return false;
+      if(fr && s.rating!==fr) return false;
+      if(fs && String(s.action||'').indexOf('不现实')<0 && String(s.action||'').indexOf('降速无效')<0) return false;
+      if(fn && s.name.toUpperCase().indexOf(fn)<0) return false;
+      return true;
+    });
+    list.sort(function(a,b){return b.gap_pct-a.gap_pct;});  // 按缺口%降序
+    var html='';
+    list.forEach(function(s){
+      var cls=s.rating==='E'?'rowE':(s.rating==='D'?'rowD':'');
+      var g=s.gap_pct;
+      var gHtml='<span class="gap'+(g>20?' big':'')+'">'+n(g,1)+'</span>';
+      html+='<tr class="'+cls+'"><td>'+esc(s.name)+'</td><td>'+esc(s.dept||'未分配')+'</td><td class="num">'+n(s.dwt,0)+'</td>'+
+        '<td class="num">'+n(s.aer,3)+'</td><td class="num">'+n(s.required,3)+'</td><td class="num">'+gHtml+'</td>'+
+        '<td class="num">'+n(s.eq_slow_pct,1)+'</td><td class="num">'+n(s.avg_sog,2)+'</td><td class="num">'+n(s.foc_sailing_day,1)+' t</td>'+
+        '<td>'+esc(s.action||'待补')+'</td></tr>';
+    });
+    document.getElementById('rows').innerHTML=html||'<tr><td colspan="10" class="empty">无匹配船舶</td></tr>';
+  }
+  ['fDept','fRate'].forEach(function(id){document.getElementById(id).addEventListener('change',draw);});
+  document.getElementById('fSlow').addEventListener('change',draw);
+  document.getElementById('fName').addEventListener('input',draw);
+  var inline=JSON.parse(document.getElementById('inline-data').textContent);
+  inline.ships=inline.ships.map(function(s){s.action={"WINNING EXCELLENCE": "已低速，降速无效→查污底/主机效率/数据", "WINNING RICH": "降速 7.3% 不现实→查污底+主机+数据三项", "SUNNY LINK": "降速 5.5% 不现实→查污底+主机+数据三项", "SUNNY SIGUIRI": "降速 5.0% 不现实→查污底+主机+数据三项", "WINNING JOY": "可降速约 4.5%（≈0.4 kn）", "SUNNY NZKORE": "可降速约 4.1%（≈0.4 kn）", "WINNING RISING": "可降速约 3.9%（≈0.4 kn）", "WINNING BROTHER": "可降速约 3.5%（≈0.4 kn）", "SUNNY KINDIA": "可降速约 3.5%（≈0.4 kn）", "SUNNY COYAH": "可降速约 3.3%（≈0.4 kn）", "WINNING PEACE": "可降速约 3.2%（≈0.3 kn）", "WINNING FAITH": "可降速约 3.1%（≈0.3 kn）", "SUNNY RIVER": "可降速约 3.0%（≈0.3 kn）", "WINNING SPIRIT": "可降速约 2.9%（≈0.3 kn）", "SUNNY BEYLA": "可降速约 2.8%（≈0.3 kn）", "SUNNY LABE": "可降速约 2.7%（≈0.3 kn）", "SUNNY KALOUM": "可降速约 2.6%（≈0.3 kn）", "WINNING PRIDE": "可降速约 2.6%（≈0.3 kn）", "WINNING DILIGENCE": "可降速约 2.6%（≈0.3 kn）", "SUNNY SKY": "可降速约 2.4%（≈0.3 kn）", "WINNING CONFIDENCE": "可降速约 2.3%（≈0.3 kn）", "SUNNY FARANAH": "可降速约 2.3%（≈0.3 kn）", "WINNING WORLD": "可降速约 2.2%（≈0.2 kn）", "SUNNY CONAKRY": "可降速约 2.1%（≈0.2 kn）", "WINNING ENDURANCE": "可降速约 1.9%（≈0.2 kn）"}[s.name]||null;return s;});
+  render(inline);
+  fetch('data/cii_de_action.json').then(function(x){return x.ok?x.json():null;}).then(function(d){
+    if(d){d.ships=d.ships.map(function(s){s.action={"WINNING EXCELLENCE": "已低速，降速无效→查污底/主机效率/数据", "WINNING RICH": "降速 7.3% 不现实→查污底+主机+数据三项", "SUNNY LINK": "降速 5.5% 不现实→查污底+主机+数据三项", "SUNNY SIGUIRI": "降速 5.0% 不现实→查污底+主机+数据三项", "WINNING JOY": "可降速约 4.5%（≈0.4 kn）", "SUNNY NZKORE": "可降速约 4.1%（≈0.4 kn）", "WINNING RISING": "可降速约 3.9%（≈0.4 kn）", "WINNING BROTHER": "可降速约 3.5%（≈0.4 kn）", "SUNNY KINDIA": "可降速约 3.5%（≈0.4 kn）", "SUNNY COYAH": "可降速约 3.3%（≈0.4 kn）", "WINNING PEACE": "可降速约 3.2%（≈0.3 kn）", "WINNING FAITH": "可降速约 3.1%（≈0.3 kn）", "SUNNY RIVER": "可降速约 3.0%（≈0.3 kn）", "WINNING SPIRIT": "可降速约 2.9%（≈0.3 kn）", "SUNNY BEYLA": "可降速约 2.8%（≈0.3 kn）", "SUNNY LABE": "可降速约 2.7%（≈0.3 kn）", "SUNNY KALOUM": "可降速约 2.6%（≈0.3 kn）", "WINNING PRIDE": "可降速约 2.6%（≈0.3 kn）", "WINNING DILIGENCE": "可降速约 2.6%（≈0.3 kn）", "SUNNY SKY": "可降速约 2.4%（≈0.3 kn）", "WINNING CONFIDENCE": "可降速约 2.3%（≈0.3 kn）", "SUNNY FARANAH": "可降速约 2.3%（≈0.3 kn）", "WINNING WORLD": "可降速约 2.2%（≈0.2 kn）", "SUNNY CONAKRY": "可降速约 2.1%（≈0.2 kn）", "WINNING ENDURANCE": "可降速约 1.9%（≈0.2 kn）"}[s.name]||null;return s;});render(d);}
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
