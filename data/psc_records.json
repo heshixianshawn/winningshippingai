@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "source": "单船档案 PSC-FSC检查记录 sheet（TokyoMOU/APCIS 等来源）",
  "count": 689,
  "ship_count": 63,
@@ -2421,8 +2421,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:PSC Inspection Report at Yantai 20260727.pdf|FP:8e42b164",
-     "defects_official": 3,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2025-05-01",
@@ -2437,8 +2436,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:Standard Risk Ship",
-     "defects_official": 14,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2022-12-05",
@@ -2453,8 +2451,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 2,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2022-04-19",
@@ -2469,8 +2466,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2021-10-28",
@@ -2485,8 +2481,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2020-10-30",
@@ -2501,8 +2496,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:Standard Risk Ship",
-     "defects_official": 8,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2020-01-29",
@@ -2517,8 +2511,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 5,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2019-12-09",
@@ -2533,8 +2526,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2019-05-01",
@@ -2549,8 +2541,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2019-01-23",
@@ -2565,8 +2556,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2017-03-08",
@@ -2581,8 +2571,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:Low Risk Ship",
-     "defects_official": 9,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2016-03-31",
@@ -2597,8 +2586,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:Standard Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2015-09-11",
@@ -2613,8 +2601,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:Standard Risk Ship",
-     "defects_official": 0,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2014-03-11",
@@ -2629,8 +2616,7 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:High Risk Ship",
-     "defects_official": 6,
-     "defects_source": "TokyoMOU官方"
+     "defects_source": "档案(无TMOU对照)"
     }
    ]
   },
@@ -17189,7 +17175,7 @@
   "codes_uncertain": 4,
   "pdf_enriched": 0,
   "pdf_files_matched": 2,
-  "tmou_reconciled": 659,
+  "tmou_reconciled": 645,
   "tmou_mismatches": [
    {
     "ship": "WINNING INTEGRITY",
@@ -17198,7 +17184,7 @@
     "official": 1
    }
   ],
-  "tmou_unmatched": 30
+  "tmou_unmatched": 44
  },
  "missing": []
 }

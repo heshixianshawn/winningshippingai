@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-28 14:01",
+  "last_updated": "2026-11-29 14:00",
   "total_ships": 65,
   "ships": {
     "SUNNY_BEYLA": {
@@ -1920,7 +1920,7 @@
         "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 0
+        "info_90d": 2
       },
       "extraction_confidence": "high"
     },
@@ -8168,8 +8168,8 @@
       ],
       "alerts": {
         "expired": 0,
-        "urgent_7d": 0,
-        "warning_30d": 1,
+        "urgent_7d": 1,
+        "warning_30d": 0,
         "info_90d": 0
       },
       "extraction_confidence": "high"
