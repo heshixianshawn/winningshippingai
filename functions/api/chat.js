@@ -541,7 +541,7 @@ export async function onRequest(context) {
   } catch (err) {
     // 2026-08-30：500 必须留痕，便于定位（CF 日志面板可见）
     console.error('[chat.js 内部错误→500]', err && err.message ? err.message : String(err));
-    return new Response(JSON.stringify({ error: '内部错误', detail: err.message }), {
+    return new Response(JSON.stringify({ error: '内部错误', ...(env.ENVIRONMENT === 'dev' ? { detail: err.message } : {}) }), {
       status: 500, headers: { 'Content-Type': 'application/json', ...CORS_HEADERS }
     });
   }

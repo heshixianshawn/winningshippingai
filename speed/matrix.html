@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>转速矩阵热力图 · 测试版</title>
+<title>转速矩阵热力图</title>
 <style>
 :root{--bg:#f5f6f7;--card:#fff;--line:#e3e5e7;--ink:#1f2328;--muted:#6b7280;--blue:#185fa5;--blue-bg:#e6f1fb}
 *{box-sizing:border-box}
@@ -169,7 +169,9 @@ td{padding:0}
   }
   var inline=JSON.parse(document.getElementById('inline-data').textContent);
   render(inline);
-  fetch('data/speed_matrix.json').then(function(x){return x.ok?x.json():null;}).then(function(d){if(d)render(d);}).catch(function(){});
+  fetch('data/speed_matrix.json').then(function(x){return x.ok?x.json():null;}).then(function(d){if(d)render(d);}).catch(function(){
+    document.getElementById('heat').innerHTML='<div class="empty">数据加载失败，请刷新重试。</div>';
+  });
 })();
 </script>
 </body>

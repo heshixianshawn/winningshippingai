@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>航速决策卡 · 测试版</title>
+<title>航速决策卡</title>
 <style>
 :root{
   --bg:#f5f6f7; --card:#fff; --line:#e3e5e7; --ink:#1f2328; --muted:#6b7280;
@@ -212,7 +212,9 @@ html[data-view="captain"] .cost-only{display:none!important}
   var inline=JSON.parse(document.getElementById('inline-data').textContent);
   render(inline);
   fetch('data/speed_decision.json').then(function(x){return x.ok?x.json():null;})
-    .then(function(d){ if(d) render(d); }).catch(function(){});
+    .then(function(d){ if(d) render(d); }).catch(function(){
+      document.getElementById('cards').innerHTML='<div class="empty">数据加载失败，请刷新重试。</div>';
+    });
 })();
 </script>
 </body>

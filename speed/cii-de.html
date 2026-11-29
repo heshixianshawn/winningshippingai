@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CII D/E 整改看板 · 测试版</title>
+<title>CII D/E 整改看板</title>
 <style>
 :root{--bg:#f5f6f7;--card:#fff;--line:#e3e5e7;--ink:#1f2328;--muted:#6b7280;--blue:#185fa5}
 *{box-sizing:border-box}
@@ -74,7 +74,7 @@ tbody tr:hover{background:#f8fafb}
     缺口 % = (AER − 要求) / 要求 ｜ 等效降速 % 按油耗立方关系折算 ｜ 降速无效类 = 建议动作含「不现实 / 降速无效」（E 级 3 艘 + SIGUIRI）<br>
     缺数显示「—」，不推算、不改评级 ｜ 另见《05_CII_DE整改建议.md》第五节数据可信度提示（航行日&lt;60 天先核午报，勿据此下结论）
   </div>
-  <div class="foot">只读展示，不算数、不写库 ｜ 测试版，独立页面便于与 CII 看板（03）A/B 对比</div>
+  <div class="foot">只读展示，不算数、不写库 ｜ 独立页面便于与 CII 看板（03）A/B 对比</div>
 </div>
 
 <script type="application/json" id="inline-data">
@@ -795,7 +795,9 @@ tbody tr:hover{background:#f8fafb}
   render(inline);
   fetch('data/cii_de_action.json').then(function(x){return x.ok?x.json():null;}).then(function(d){
     if(d){d.ships=d.ships.map(function(s){s.action={"WINNING EXCELLENCE": "已低速，降速无效→查污底/主机效率/数据", "WINNING RICH": "降速 7.3% 不现实→查污底+主机+数据三项", "SUNNY LINK": "降速 5.5% 不现实→查污底+主机+数据三项", "SUNNY SIGUIRI": "降速 5.0% 不现实→查污底+主机+数据三项", "WINNING JOY": "可降速约 4.5%（≈0.4 kn）", "SUNNY NZKORE": "可降速约 4.1%（≈0.4 kn）", "WINNING RISING": "可降速约 3.9%（≈0.4 kn）", "WINNING BROTHER": "可降速约 3.5%（≈0.4 kn）", "SUNNY KINDIA": "可降速约 3.5%（≈0.4 kn）", "SUNNY COYAH": "可降速约 3.3%（≈0.4 kn）", "WINNING PEACE": "可降速约 3.2%（≈0.3 kn）", "WINNING FAITH": "可降速约 3.1%（≈0.3 kn）", "SUNNY RIVER": "可降速约 3.0%（≈0.3 kn）", "WINNING SPIRIT": "可降速约 2.9%（≈0.3 kn）", "SUNNY BEYLA": "可降速约 2.8%（≈0.3 kn）", "SUNNY LABE": "可降速约 2.7%（≈0.3 kn）", "SUNNY KALOUM": "可降速约 2.6%（≈0.3 kn）", "WINNING PRIDE": "可降速约 2.6%（≈0.3 kn）", "WINNING DILIGENCE": "可降速约 2.6%（≈0.3 kn）", "SUNNY SKY": "可降速约 2.4%（≈0.3 kn）", "WINNING CONFIDENCE": "可降速约 2.3%（≈0.3 kn）", "SUNNY FARANAH": "可降速约 2.3%（≈0.3 kn）", "WINNING WORLD": "可降速约 2.2%（≈0.2 kn）", "SUNNY CONAKRY": "可降速约 2.1%（≈0.2 kn）", "WINNING ENDURANCE": "可降速约 1.9%（≈0.2 kn）"}[s.name]||null;return s;});render(d);}
-  }).catch(function(){});
+  }).catch(function(){
+    document.querySelector('#rows').closest('table').insertAdjacentHTML('beforebegin','<div class="empty">数据加载失败，请刷新重试。</div>');
+  });
 })();
 </script>
 </body>

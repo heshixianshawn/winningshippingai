@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CII 看板 · 测试版</title>
+<title>CII 看板</title>
 <style>
 :root{--bg:#f5f6f7;--card:#fff;--line:#e3e5e7;--ink:#1f2328;--muted:#6b7280;--blue:#185fa5;--blue-bg:#e6f1fb}
 *{box-sizing:border-box}
@@ -73,7 +73,7 @@ tbody tr:hover{background:#f8fafb}
     AER = 全船 CO₂（主机+副机+锅炉，不含滑油） ÷ (DWT × 里程) ｜ 碳系数 HFO 3.114 / LFO 3.151 / MGO 3.206<br>
     余量 % 为负 = 超标（红色）；D / E 级加落级预警角标 ｜ 缺数显示「—」，不推算、不填常见值 ｜ 部门缺失显示「未分配」
   </div>
-  <div class="foot">只读展示，不算数、不写库、不登录改造 ｜ 测试版，先内部用</div>
+  <div class="foot">只读展示，不算数、不写库、不登录改造</div>
 </div>
 
 <script type="application/json" id="inline-data">
@@ -814,7 +814,9 @@ tbody tr:hover{background:#f8fafb}
   }
   var inline=JSON.parse(document.getElementById('inline-data').textContent);
   render(inline);
-  fetch('data/cii_dashboard.json').then(function(x){return x.ok?x.json():null;}).then(function(d){if(d)render(d);}).catch(function(){});
+  fetch('data/cii_dashboard.json').then(function(x){return x.ok?x.json():null;}).then(function(d){if(d)render(d);}).catch(function(){
+    document.querySelector('#rows').closest('table').insertAdjacentHTML('beforebegin','<div class="empty">数据加载失败，请刷新重试。</div>');
+  });
 })();
 </script>
 </body>
