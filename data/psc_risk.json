@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-22T09:03:59",
- "source": "Tokyo MOU APCIS（源文件生成于 2026-11-22T09:03:47）",
+ "generated": "2026-11-29T09:03:48",
+ "source": "Tokyo MOU APCIS（源文件生成于 2026-11-29T09:03:36）",
  "ship_count": 65,
  "ships": {
   "SUNNY BEYLA": {
@@ -1515,7 +1515,7 @@
     }
    ],
    "status": "ok",
-   "scanned_at": "2026-11-22T09:00:59",
+   "scanned_at": "2026-11-29T09:01:07",
    "imo": "9336969",
    "note": "本次 TMOU 扫描未成功（详情为空(限流?)），以下为上次成功结果",
    "data_issue": null
@@ -9770,8 +9770,8 @@
     "imo": "0471029"
    },
    "inspections": [],
-   "status": "stale",
-   "scanned_at": "2026-11-01T09:00:56",
+   "status": "ok",
+   "scanned_at": "2026-11-29T09:02:12",
    "imo": "1037402",
    "note": "本次 TMOU 扫描未成功（详情为空(限流?)），以下为上次成功结果"
   },
