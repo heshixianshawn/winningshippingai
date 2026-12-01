@@ -1,8 +1,21 @@
 {
  "version": "1.0",
- "generated": "2026-11-01T16:00:13",
+ "generated": "2026-12-01T16:00:08",
  "committees": {
   "MEPC": [
+   {
+    "meeting": "PREVIEW: MEPC 85th session",
+    "url": "https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/PREVIEW-MEPC-85.aspx",
+    "date": "4 December 2026",
+    "key_points": [
+     "Ballast Water Management - adoption of amendments to BWM Convention &#160;",
+     "Amendments to MARPOL and the NOx Technical Code &#160;",
+     "The aim is to Identify how remaining concerns with proposed draft amendments to MARPOL Annex VI may be addressed, with a view to building convergence towards agreement on the IMO “midterm” GHG reduction measures.&#160;&#160;",
+     "MEPC is expected to adopt a revised Annex to the Ballast Water Management ( BWM ) Convention, following a review of the treaty under an experience-building phase (EBP) and the approval of a package of amendments at the previous session.",
+     "The amendments cover various mandatory provisions of the Convention (regulations and appendices in the Annex to the Convention).",
+     "The review of the Convention’s associated instruments is continuing and MEPC is also expected to finalize and approve a package of amendments to the Code for Approval of Ballast Water Management Systems (BWMS Code)."
+    ]
+   },
    {
     "meeting": "MEPC 84th session",
     "url": "https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/Temporary-MEPC-84th-session.aspx",
@@ -37,22 +50,15 @@
      "Review of the short-term measure to reduce GHG emissions – Phase 1 completed The Committee finalized Phase 1 of the review of IMO's short-term GHG reduction measures, which were adopted in 2021 and entered into force in 2022.",
      "Energy Efficiency Existing Ship Index (EEXI), enhanced Ship Energy Efficiency Management Plan (SEEMP), and Carbon Intensity Indicator (CII) rating scheme."
     ]
-   },
-   {
-    "meeting": "MEPC 82nd session",
-    "url": "https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/MEPC-82nd-session.aspx",
-    "date": "4 October 2024",
-    "key_points": [
-     "MEPC 82 discussed a range of environmental matters, including proposed mid-term measures for the reduction of greenhouse gas (GHG) emissions from ships, enhancing energy efficiency of shipping, tackling marine litter, ballast water management and underwater noise reduction.&#160;",
-     "Energy efficiency of ships Designation of new Emission Control Areas&#160;",
-     "Ballast water management Addressing marine litter&#160;&#160;",
-     "These proposed regulations are scheduled for adoption in late 2025, building on previously adopted short-term measures for GHG reduction which focus on enhancing energy efficiency of ships.",
-     "The draft legal text integrates inputs and proposals from Member States and international organizations on possible amendments to be made to the International Convention for the Prevention of Pollution from Ships (MARPOL, Annex VI).",
-     "If adopted, these amendments would incorporate the proposed new measures into the treaty, which has 107 Parties representing 97.30% of world merchant shipping tonnage."
-    ]
    }
   ],
   "MSC": [
+   {
+    "meeting": "PREVIEW: MSC 112th session",
+    "url": "https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/PREVIEW-MSC-112.aspx",
+    "date": "18 December 2026",
+    "key_points": []
+   },
    {
     "meeting": "MSC 111th session",
     "url": "https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/Temporary-MSC-111.aspx",
@@ -90,19 +96,6 @@
      "Amendments to mandatory IGC and IGF Codes adopted&#160;",
      "The Committee adopted amendments to the following mandatory Codes under SOLAS&#58;&#160;",
      "The Committee adopted amendments to Chapter 16 of the IGC Code, related to the use as fuel of cargoes identified as toxic products, in the context of alternative fuels and new technologies."
-    ]
-   },
-   {
-    "meeting": "MSC 108th session",
-    "url": "https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/MSC-108th-session.aspx",
-    "date": "24 May 2024",
-    "key_points": [
-     "Resolution on maritime security in the Red Sea area adopted&#160;",
-     "Revised Guidelines on maritime cyber risk management approved&#160;&#160;",
-     "New training requirements on prevention and responding to violence and harassment in the maritime sector, including sexual harassment, bullying and sexual assault – amendments to the STCW Code adopted&#160;",
-     "Training and certification of fishing vessel personnel – revised treaty and new STCW-F Code adopted&#160;&#160;",
-     "New guidelines on the medical examination of fishing vessel personnel approved&#160;",
-     "Amendments to the 1974 SOLAS Convention and associated instruments adopted&#160;"
     ]
    }
   ]
