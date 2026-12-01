@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30 14:00",
+  "last_updated": "2026-12-01 15:00",
   "total_ships": 65,
   "ships": {
     "SUNNY_BEYLA": {
@@ -273,42 +273,54 @@
         {
           "type": "boiler",
           "desc": "No.1 Boiler Survey",
-          "due_date": "2026-11-27",
-          "last_done": "2024-11-30"
+          "due_date": "2029-11-14",
+          "last_done": "2026-11-15"
+        },
+        {
+          "type": "dry_docking",
+          "desc": "Docking Survey (*1)",
+          "due_date": "2029-11-14",
+          "last_done": "2026-11-15"
+        },
+        {
+          "type": "tail_shaft",
+          "desc": "No.1 Prop. Shaft Svy",
+          "due_date": "2031-11-17",
+          "last_done": "2026-11-15"
         }
       ],
       "certificates": [
         {
           "name": "Load Line",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "Safety Construction",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "Safety Equipment",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "Safety Radio",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "OPP (MARPOL Annex I)",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "SPP (MARPOL Annex IV)",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "APP (MARPOL Annex VI)",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "EE Anti Fouling System BWM",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "IHM",
@@ -316,15 +328,15 @@
         },
         {
           "name": "IMSBC code",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "BWM",
-          "expiry": "2026-11-27"
+          "expiry": "2031-11-27"
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -337,10 +349,22 @@
         {
           "name": "ISSC (ISPS)",
           "expiry": "2028-03-08"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2031-11-27"
+        },
+        {
+          "name": "Factual Statement",
+          "expiry": "2031-11-14"
+        },
+        {
+          "name": "Lifting Appliances (Liberia)",
+          "expiry": "2031-11-14"
         }
       ],
       "alerts": {
-        "expired": 12,
+        "expired": 1,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -1203,26 +1227,26 @@
         },
         {
           "name": "SMC",
-          "expiry": "2027-01-07"
+          "expiry": "2031-11-06"
         },
         {
           "name": "MLC",
-          "expiry": "2027-01-07"
+          "expiry": "2031-11-06"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2027-01-07"
+          "expiry": "2031-11-06"
         },
         {
           "name": "ISPS",
-          "expiry": "2027-01-07"
+          "expiry": "2031-11-06"
         }
       ],
       "alerts": {
         "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 4
+        "info_90d": 0
       },
       "extraction_confidence": "high"
     },
@@ -2255,26 +2279,26 @@
         },
         {
           "name": "SMC",
-          "expiry": "2027-01-29"
+          "expiry": "2031-11-11"
         },
         {
           "name": "MLC",
-          "expiry": "2027-01-29"
+          "expiry": "2031-11-11"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2027-01-29"
+          "expiry": "2031-11-11"
         },
         {
           "name": "ISPS",
-          "expiry": "2027-01-29"
+          "expiry": "2031-11-11"
         }
       ],
       "alerts": {
         "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 4
+        "info_90d": 0
       },
       "extraction_confidence": "high"
     },
@@ -2351,6 +2375,7 @@
         {
           "type": "annual_survey",
           "desc": "Annual Survey",
+          "last_done": "2026-11-13",
           "window_start": "2026-08-14",
           "window_end": "2027-02-14"
         },
@@ -2420,7 +2445,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -2433,10 +2458,14 @@
         {
           "name": "ISSC (ISPS)",
           "expiry": "2031-03-05"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2030-11-14"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -2598,26 +2627,26 @@
         },
         {
           "name": "SMC",
-          "expiry": "2027-01-19"
+          "expiry": "2031-10-30"
         },
         {
           "name": "MLC",
-          "expiry": "2027-01-19"
+          "expiry": "2031-10-30"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2027-01-19"
+          "expiry": "2031-10-30"
         },
         {
           "name": "ISPS",
-          "expiry": "2027-01-19"
+          "expiry": "2031-10-30"
         }
       ],
       "alerts": {
         "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 4
+        "info_90d": 0
       },
       "extraction_confidence": "high"
     },
@@ -2788,22 +2817,22 @@
         },
         {
           "name": "SMC",
-          "expiry": "2027-01-30"
+          "expiry": "2031-11-07"
         },
         {
           "name": "MLC",
-          "expiry": "2027-01-30"
+          "expiry": "2031-11-07"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2027-01-30"
+          "expiry": "2031-11-07"
         }
       ],
       "alerts": {
         "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 3
+        "info_90d": 0
       },
       "extraction_confidence": "high"
     },
@@ -3251,13 +3280,20 @@
         },
         {
           "type": "intermediate_survey",
-          "desc": "Intermediate Survey (*1)"
+          "desc": "Intermediate Survey (*1)",
+          "last_done": "2026-09-18"
         },
         {
           "type": "boiler",
           "desc": "No.1 Boiler Survey",
-          "due_date": "2027-09-26",
-          "last_done": "2024-09-27"
+          "due_date": "2029-08-21",
+          "last_done": "2026-09-18"
+        },
+        {
+          "type": "dry_docking",
+          "desc": "Docking Survey (*1)",
+          "due_date": "2029-08-21",
+          "last_done": "2026-09-18"
         }
       ],
       "certificates": [
@@ -3307,7 +3343,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -3324,10 +3360,14 @@
         {
           "name": "ISPS",
           "expiry": "2029-09-26"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2029-08-21"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 1
@@ -3446,7 +3486,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -3466,7 +3506,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -3625,7 +3665,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -3642,10 +3682,14 @@
         {
           "name": "ISPS",
           "expiry": "2027-03-08"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2030-01-31"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -3803,30 +3847,34 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
-          "expiry": "2027-01-27"
+          "expiry": "2032-01-27"
         },
         {
           "name": "MLC",
-          "expiry": "2027-01-27"
+          "expiry": "2032-01-27"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2027-01-27"
+          "expiry": "2032-01-27"
         },
         {
           "name": "ISPS",
-          "expiry": "2027-01-27"
+          "expiry": "2032-01-27"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2031-05-17"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 4
+        "info_90d": 0
       },
       "extraction_confidence": "high"
     },
@@ -3981,7 +4029,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -4001,7 +4049,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -4160,7 +4208,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -4177,10 +4225,14 @@
         {
           "name": "ISPS",
           "expiry": "2031-04-15"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2029-05-25"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -4343,7 +4395,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -4359,7 +4411,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -4525,7 +4577,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -4538,10 +4590,14 @@
         {
           "name": "ISSC (ISPS)",
           "expiry": "2031-03-01"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2031-04-25"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -4707,27 +4763,27 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
-          "expiry": "2026-11-13"
+          "expiry": "2031-11-13"
         },
         {
           "name": "MLC",
-          "expiry": "2026-11-13"
+          "expiry": "2031-11-13"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2026-11-13"
+          "expiry": "2031-11-13"
         },
         {
           "name": "ISPS",
-          "expiry": "2026-11-13"
+          "expiry": "2031-11-13"
         }
       ],
       "alerts": {
-        "expired": 5,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -4881,7 +4937,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -4894,10 +4950,14 @@
         {
           "name": "ISSC (ISPS)",
           "expiry": "2031-03-04"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2030-07-25"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -5060,7 +5120,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -5080,7 +5140,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -5234,25 +5294,29 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
-          "expiry": "2026-12-23"
+          "expiry": "2031-12-23"
         },
         {
           "name": "MLC",
-          "expiry": "2026-12-23"
+          "expiry": "2031-12-23"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2026-12-23"
+          "expiry": "2031-12-23"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2028-07-21"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
-        "warning_30d": 3,
+        "warning_30d": 0,
         "info_90d": 0
       },
       "extraction_confidence": "high"
@@ -5353,13 +5417,20 @@
         },
         {
           "type": "intermediate_survey",
-          "desc": "Intermediate Survey (*1)"
+          "desc": "Intermediate Survey (*1)",
+          "last_done": "2026-11-27"
         },
         {
           "type": "boiler",
           "desc": "No.1 Boiler Survey",
-          "due_date": "2026-12-03",
-          "last_done": "2023-12-04"
+          "due_date": "2029-02-27",
+          "last_done": "2026-11-27"
+        },
+        {
+          "type": "dry_docking",
+          "desc": "Docking Survey (*1)",
+          "due_date": "2029-02-27",
+          "last_done": "2026-11-27"
         }
       ],
       "certificates": [
@@ -5409,24 +5480,28 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
-          "expiry": "2027-03-21"
+          "expiry": "2031-11-26"
         },
         {
           "name": "MLC",
-          "expiry": "2027-03-21"
+          "expiry": "2031-11-26"
         },
         {
           "name": "ISSC (ISPS)",
-          "expiry": "2027-03-21"
+          "expiry": "2031-11-26"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2029-02-27"
         }
       ],
       "alerts": {
-        "expired": 1,
-        "urgent_7d": 3,
+        "expired": 0,
+        "urgent_7d": 2,
         "warning_30d": 0,
         "info_90d": 0
       },
@@ -5582,7 +5657,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -5598,7 +5673,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -5700,14 +5775,21 @@
           "last_done": "2018-12-31"
         },
         {
-          "type": "intermediate_survey",
-          "desc": "Intermediate Survey (*1)"
-        },
-        {
           "type": "boiler",
           "desc": "No.1 Boiler Survey",
-          "due_date": "2027-02-06",
-          "last_done": "2024-02-07"
+          "due_date": "2029-02-16",
+          "last_done": "2026-11-11"
+        },
+        {
+          "type": "intermediate_survey",
+          "desc": "Intermediate Survey (*1)",
+          "last_done": "2026-11-17"
+        },
+        {
+          "type": "dry_docking",
+          "desc": "Docking Survey (*1)",
+          "due_date": "2029-02-16",
+          "last_done": "2026-11-11"
         }
       ],
       "certificates": [
@@ -5784,7 +5866,7 @@
         "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 3
+        "info_90d": 2
       },
       "extraction_confidence": "high"
     },
@@ -6228,7 +6310,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -6248,7 +6330,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -6401,7 +6483,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -6417,7 +6499,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -6508,6 +6590,7 @@
         {
           "type": "annual_survey",
           "desc": "Annual Survey",
+          "last_done": "2026-11-27",
           "window_start": "2026-11-09",
           "window_end": "2027-05-09"
         },
@@ -6583,7 +6666,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -6599,7 +6682,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -6690,6 +6773,7 @@
         {
           "type": "annual_survey",
           "desc": "Annual Survey",
+          "last_done": "2026-09-05",
           "window_start": "2026-07-04",
           "window_end": "2027-01-04"
         },
@@ -6757,7 +6841,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -6774,10 +6858,14 @@
         {
           "name": "ISPS",
           "expiry": "2028-06-13"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2030-10-04"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -6932,7 +7020,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -6945,10 +7033,14 @@
         {
           "name": "ISSC (ISPS)",
           "expiry": "2030-02-20"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2029-11-24"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -7103,7 +7195,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -7116,10 +7208,14 @@
         {
           "name": "ISSC (ISPS)",
           "expiry": "2029-11-13"
+        },
+        {
+          "name": "Dangerous Goods",
+          "expiry": "2030-01-02"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -7277,7 +7373,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -7297,7 +7393,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -7525,7 +7621,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -7533,7 +7629,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -7630,7 +7726,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -7638,7 +7734,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 1,
         "info_90d": 0
@@ -7735,7 +7831,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -7743,7 +7839,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 1
@@ -7840,7 +7936,7 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         },
         {
           "name": "SMC",
@@ -7848,7 +7944,7 @@
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -7953,7 +8049,7 @@
         "expired": 1,
         "urgent_7d": 0,
         "warning_30d": 0,
-        "info_90d": 0
+        "info_90d": 12
       },
       "extraction_confidence": "high"
     },
@@ -8276,11 +8372,11 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -8504,11 +8600,11 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -8830,11 +8926,11 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         }
       ],
       "alerts": {
-        "expired": 3,
+        "expired": 2,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -8941,11 +9037,11 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         }
       ],
       "alerts": {
-        "expired": 2,
+        "expired": 1,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 0
@@ -9841,11 +9937,11 @@
         },
         {
           "name": "DOC",
-          "expiry": "2026-10-18"
+          "expiry": "2031-10-18"
         }
       ],
       "alerts": {
-        "expired": 1,
+        "expired": 0,
         "urgent_7d": 0,
         "warning_30d": 0,
         "info_90d": 4
