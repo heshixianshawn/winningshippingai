@@ -1,5 +1,5 @@
 // Auto-generated. NK Survey Status v2 extraction + full fleet merge.
-// Updated: 2026-12-01 15:00 | Ships: 65
+// Updated: 2026-12-01 22:38 | Ships: 65
 
 const ships = {
   "SUNNY_BEYLA": {
@@ -731,7 +731,7 @@ const ships = {
     dwt: null,
     buildDate: "2008-10-31",
     surveys: [{"type": "annual_survey", "description": "Class Annual Survey", "due_date": "", "status": "Not Due"}, {"type": "intermediate_survey", "description": "Class Intermediate Survey", "due_date": "", "status": "Not Due"}, {"type": "special_survey", "description": "Class Special Survey for", "due_date": "2026-10-12", "status": "Not Due"}, {"type": "tail_shaft", "description": "尾轴检验", "due_date": "2029-12-23", "status": "Not Due"}, {"type": "dry_docking", "description": "BTS (船底外部检验)", "due_date": "2026-10-12", "last_done": "2024-12-18", "status": "Not Due"}, {"type": "boiler", "description": "Boiler Survey (No.1 Oil-fired Aux. Boiler)", "due_date": "2029-10-24", "last_done": "2026-10-25", "status": "Not Due"}, {"type": "boiler", "description": "Boiler Survey (No.2 Exhaust gas economizer)", "due_date": "2029-10-24", "last_done": "2026-10-25", "status": "Not Due"}, {"type": "boiler", "description": "Boiler Survey (Steam Pipe)", "due_date": "2029-12-23", "last_done": "2024-12-24", "status": "Not Due"}],
-    certificates: [{"name": "ISPS", "type": "STATUTORY", "expiry_date": "", "status": "VALID"}, {"name": "IOPP", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "IAPP", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "ISPP", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Load Line", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Safety Construction", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Safety Equipment", "type": "STATUTORY", "expiry_date": "2026-10-30", "status": "待核实", "note": "旧数据残留，需以最新报告核实", "source": "CCS报告"}, {"name": "Safety Radio", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "BWM", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "IHM", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Cargo Gear", "type": "STATUTORY", "expiry_date": "2026-11-01", "status": "待核实", "note": "旧数据残留，需以最新报告核实"}, {"name": "AFS", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID"}, {"name": "DOC", "type": "STATUTORY", "expiry_date": "2031-10-18", "status": "待核实", "note": "旧数据残留，需以最新报告核实", "cert_no": "26ZQ-M023600SGPDOC", "issue_date": "2026-08-27", "source": "CCS报告·公司DOC(SGP)"}],
+    certificates: [{"name": "ISPS", "type": "STATUTORY", "expiry_date": "", "status": "VALID"}, {"name": "IOPP", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "IAPP", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "ISPP", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Load Line", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Safety Construction", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Safety Equipment", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "待核实", "note": "旧数据残留，需以最新报告核实", "source": "CCS报告"}, {"name": "Safety Radio", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "BWM", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "IHM", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID", "source": "CCS报告"}, {"name": "Cargo Gear", "type": "STATUTORY", "expiry_date": "2026-11-01", "status": "待核实", "note": "旧数据残留，需以最新报告核实"}, {"name": "AFS", "type": "STATUTORY", "expiry_date": "2031-10-12", "status": "VALID"}, {"name": "DOC", "type": "STATUTORY", "expiry_date": "2031-10-18", "status": "待核实", "note": "旧数据残留，需以最新报告核实", "cert_no": "26ZQ-M023600SGPDOC", "issue_date": "2026-08-27", "source": "CCS报告·公司DOC(SGP)"}],
     source: {"class_society": "CCS", "report_date": "2026-12-01", "extraction_method": "pdf_text+particulars", "confidence": "high", "coord_types": ["boiler"], "particulars_source": "CCS_Survey_Status_PDF"},
   },
   "WINNING_WISDOM": {
@@ -786,6 +786,6 @@ const ships = {
 
 export const SURVEY_DATA = {
   ships,
-  lastUpdated: "2026-12-01 15:00",
+  lastUpdated: "2026-12-01 22:38",
   totalShips: 65,
 };
