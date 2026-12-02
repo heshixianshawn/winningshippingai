@@ -8912,20 +8912,19 @@
    "count": 9,
    "records": [
     {
-     "date": "2023-05-15",
-     "port": "Yantai",
-     "port_raw": "Yantai (China)",
-     "type": "",
-     "authority": "",
+     "date": "2026-12-01",
+     "port": "yantai",
+     "port_raw": "烟台",
+     "type": "PSC",
+     "authority": "Address",
      "officer": "",
-     "defects": 2,
+     "defects": 3,
      "detained": false,
-     "codes": "",
+     "codes": "02108 THE LENGTH OF NON-CONDUCTING MAT INSUFFICIENT TO COVER THE\n14811 FRONT OF ESB\n10138 LOW WATER LEVEL SENSOR OF A. P.T. FOR BWMS OUT OF WORK FLASH LIGHT AND DIMMER OF VISUAL t NDICATOR FOR BNWAS ON BRIDGE WINGfil FOUND INOPERATIVE",
      "codes_uncertain": false,
      "rectified": "",
-     "note": "来源:TokyoMOU/APCIS|当时风险:Low Risk Ship",
-     "defects_official": 2,
-     "defects_source": "TokyoMOU官方"
+     "note": "来源:PSC Report 20261201.pdf|FP:91dfe59e",
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2020-07-31",
@@ -11735,6 +11734,14 @@
   ],
   "yantai": [
    {
+    "ship": "WINNING RESILIENCE",
+    "date": "2026-12-01",
+    "port": "yantai",
+    "defects": 3,
+    "detained": false,
+    "codes": "02108 THE LENGTH OF NON-CONDUCTING MAT INSUFFICIENT TO COVER THE\n14811 FRONT OF ESB\n10138 LOW WATER LEVEL SENSOR OF A. P.T. FOR BWMS OUT OF WORK FLASH LIGHT AND DIMMER OF VISUAL t NDICATOR FOR BNWAS ON BRIDGE WINGfil FOUND INOPERATIVE"
+   },
+   {
     "ship": "SUNNY MOREBAYA",
     "date": "2026-11-11",
     "port": "yantai",
@@ -12131,14 +12138,6 @@
     "date": "2023-07-17",
     "port": "Yantai",
     "defects": 1,
-    "detained": false,
-    "codes": ""
-   },
-   {
-    "ship": "WINNING RESILIENCE",
-    "date": "2023-05-15",
-    "port": "Yantai",
-    "defects": 2,
     "detained": false,
     "codes": ""
    },
@@ -17168,13 +17167,13 @@
    "dalian": 1,
    "铁山港": 1
   },
-  "this_year": 61,
+  "this_year": 62,
   "detained_total": 17,
-  "with_codes": 38,
+  "with_codes": 39,
   "codes_uncertain": 4,
   "pdf_enriched": 0,
   "pdf_files_matched": 2,
-  "tmou_reconciled": 644,
+  "tmou_reconciled": 643,
   "tmou_mismatches": [
    {
     "ship": "WINNING INTEGRITY",
@@ -17183,7 +17182,7 @@
     "official": 1
    }
   ],
-  "tmou_unmatched": 45
+  "tmou_unmatched": 46
  },
  "missing": []
 }
