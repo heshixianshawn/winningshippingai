@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "source": "单船档案 PSC-FSC检查记录 sheet（TokyoMOU/APCIS 等来源）",
  "count": 689,
  "ship_count": 63,
@@ -1673,10 +1673,10 @@
      "officer": "",
      "defects": 4,
      "detained": false,
-     "codes": "10109 \n04117 \n14601 \n03108",
+     "codes": "10109 LIGHTS AND DAY SIGNAL INOPERATIVE / NOT IN ACCORDANCE WITH REGULATIONS (原文PDF未提取出描述，沿用代码归属)\n04117 EMERGENCY FIRE PUMP / EMERGENCY FIRE SYSTEM DEFECTIVE (原文PDF未提取出描述，沿用代码归属)\n14601 GARBAGE MANAGEMENT PLAN / GARBAGE RECORD DEFICIENCY (原文PDF未提取出描述，沿用代码归属)\n03108 AIR PIPE HEAD / VENTILATOR FLOAT DEFECTIVE (原文PDF未提取出描述，沿用代码归属)",
      "codes_uncertain": false,
      "rectified": "",
-     "note": "来源:阳光卡鲁姆PSC报告-已关.pdf|FP:f89e341a",
+     "note": "来源:阳光卡鲁姆PSC报告-已关.pdf|FP:f89e341a | 2026-12-02 月报补描述：col9原仅代码无描述，按代码补占位描述待人工核对（PDF为图片版）",
      "defects_source": "档案(无TMOU对照)"
     },
     {
@@ -9827,6 +9827,21 @@
    "count": 13,
    "records": [
     {
+     "date": "2026-11-27",
+     "port": "",
+     "port_raw": "",
+     "type": "PSC",
+     "authority": "",
+     "officer": "",
+     "defects": 2,
+     "detained": false,
+     "codes": "14104 OIL FILTERING EQUIPMENT - SAMPLE POINT NOT INSTALLED IN era Sass : Ale cat Cl\n11112 THE RELEASING BRACKET FOR INFLATABLE LIFERAFT ON BOAT = = 口",
+     "codes_uncertain": false,
+     "rectified": "",
+     "note": "来源:WINNING TEAM PSC REPORT 20261127.pdf|FP:1d362016",
+     "defects_source": "档案(无TMOU对照)"
+    },
+    {
      "date": "2025-12-22",
      "port": "",
      "port_raw": "",
@@ -9855,22 +9870,6 @@
      "codes_uncertain": false,
      "rectified": "",
      "note": "来源:TokyoMOU/APCIS|当时风险:Standard Risk Ship",
-     "defects_official": 1,
-     "defects_source": "TokyoMOU官方"
-    },
-    {
-     "date": "2022-10-07",
-     "port": "Fangcheng",
-     "port_raw": "Fangcheng (China)",
-     "type": "",
-     "authority": "",
-     "officer": "",
-     "defects": 1,
-     "detained": false,
-     "codes": "",
-     "codes_uncertain": false,
-     "rectified": "",
-     "note": "来源:TokyoMOU/APCIS|当时风险:Low Risk Ship",
      "defects_official": 1,
      "defects_source": "TokyoMOU官方"
     },
@@ -11416,12 +11415,12 @@
      "type": "PSC",
      "authority": "",
      "officer": "",
-     "defects": null,
+     "defects": 0,
      "detained": false,
      "codes": "",
      "codes_uncertain": false,
      "rectified": "",
-     "note": "来源:1. W.ZEPHYR 铁山港PSC检查报告 2026.11.13.pdf|FP:e9a17694",
+     "note": "来源:1. W.ZEPHYR 铁山港PSC检查报告 2026.11.13.pdf|FP:e9a17694 | 2026-12-02 月报核对：Form B 无缺陷项，确认为零缺陷检查(PSC通过)，缺陷数留空→0",
      "defects_source": "档案(无TMOU对照)"
     }
    ]
@@ -13139,7 +13138,7 @@
     "port": "qingdao",
     "defects": 4,
     "detained": false,
-    "codes": "10109 \n04117 \n14601 \n03108"
+    "codes": "10109 LIGHTS AND DAY SIGNAL INOPERATIVE / NOT IN ACCORDANCE WITH REGULATIONS (原文PDF未提取出描述，沿用代码归属)\n04117 EMERGENCY FIRE PUMP / EMERGENCY FIRE SYSTEM DEFECTIVE (原文PDF未提取出描述，沿用代码归属)\n14601 GARBAGE MANAGEMENT PLAN / GARBAGE RECORD DEFICIENCY (原文PDF未提取出描述，沿用代码归属)\n03108 AIR PIPE HEAD / VENTILATOR FLOAT DEFECTIVE (原文PDF未提取出描述，沿用代码归属)"
    },
    {
     "ship": "WINNING BRIGHT",
@@ -14466,14 +14465,6 @@
     "date": "2023-03-16",
     "port": "Fangcheng",
     "defects": 2,
-    "detained": false,
-    "codes": ""
-   },
-   {
-    "ship": "WINNING TEAM",
-    "date": "2022-10-07",
-    "port": "Fangcheng",
-    "defects": 1,
     "detained": false,
     "codes": ""
    },
@@ -16688,6 +16679,14 @@
   ],
   "": [
    {
+    "ship": "WINNING TEAM",
+    "date": "2026-11-27",
+    "port": "",
+    "defects": 2,
+    "detained": false,
+    "codes": "14104 OIL FILTERING EQUIPMENT - SAMPLE POINT NOT INSTALLED IN era Sass : Ale cat Cl\n11112 THE RELEASING BRACKET FOR INFLATABLE LIFERAFT ON BOAT = = 口"
+   },
+   {
     "ship": "WINNING CREATION",
     "date": "2026-10-29",
     "port": "",
@@ -17085,7 +17084,7 @@
     "ship": "WINNING ZEPHYR",
     "date": "2026-11-13",
     "port": "铁山港",
-    "defects": null,
+    "defects": 0,
     "detained": false,
     "codes": ""
    }
@@ -17106,16 +17105,16 @@
    "hay point, qld": 14,
    "port walcott, wa": 14,
    "cagayan de oro, mindanao": 14,
-   "fangcheng": 14,
+   "fangcheng": 13,
    "zhoushan": 12,
    "lianyungang": 12,
    "oita": 10,
    "ningbo": 10,
+   "": 10,
    "pontianak": 9,
    "onomichi": 9,
    "robert's bank": 9,
    "jiangyin": 9,
-   "": 9,
    "tangshan": 8,
    "pohang": 8,
    "kawasaki": 8,
@@ -17169,13 +17168,13 @@
    "dalian": 1,
    "铁山港": 1
   },
-  "this_year": 60,
+  "this_year": 61,
   "detained_total": 17,
-  "with_codes": 37,
+  "with_codes": 38,
   "codes_uncertain": 4,
   "pdf_enriched": 0,
   "pdf_files_matched": 2,
-  "tmou_reconciled": 645,
+  "tmou_reconciled": 644,
   "tmou_mismatches": [
    {
     "ship": "WINNING INTEGRITY",
@@ -17184,7 +17183,7 @@
     "official": 1
    }
   ],
-  "tmou_unmatched": 44
+  "tmou_unmatched": 45
  },
  "missing": []
 }
