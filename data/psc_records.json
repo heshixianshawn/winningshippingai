@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "source": "单船档案 PSC-FSC检查记录 sheet（TokyoMOU/APCIS 等来源）",
  "count": 689,
  "ship_count": 63,
@@ -2856,20 +2856,19 @@
    "count": 9,
    "records": [
     {
-     "date": "2025-12-18",
-     "port": "Jiangyin",
-     "port_raw": "Jiangyin (China)",
-     "type": "",
+     "date": "2026-11-30",
+     "port": "jingtang",
+     "port_raw": "京唐",
+     "type": "PSC",
      "authority": "",
      "officer": "",
-     "defects": 2,
+     "defects": null,
      "detained": false,
      "codes": "",
      "codes_uncertain": false,
      "rectified": "",
-     "note": "来源:TokyoMOU/APCIS|当时风险:Low Risk Ship",
-     "defects_official": 2,
-     "defects_source": "TokyoMOU官方"
+     "note": "来源:PRO-11-02 船舶接受PSC检查报告表Ship Accept PSC Inspection Report.pdf|FP:70655d0e",
+     "defects_source": "档案(无TMOU对照)"
     },
     {
      "date": "2025-02-19",
@@ -15868,14 +15867,6 @@
     "codes": ""
    },
    {
-    "ship": "SUNNY KOGON",
-    "date": "2025-12-18",
-    "port": "Jiangyin",
-    "defects": 2,
-    "detained": false,
-    "codes": ""
-   },
-   {
     "ship": "SUNNY RIVER",
     "date": "2024-06-11",
     "port": "Jiangyin",
@@ -16484,6 +16475,32 @@
     "codes": ""
    }
   ],
+  "jingtang": [
+   {
+    "ship": "SUNNY KOGON",
+    "date": "2026-11-30",
+    "port": "jingtang",
+    "defects": null,
+    "detained": false,
+    "codes": ""
+   },
+   {
+    "ship": "SUNNY RIVER",
+    "date": "2026-09-29",
+    "port": "jingtang",
+    "defects": 2,
+    "detained": false,
+    "codes": "14501 THE GARAGE IN GALLEY NOT STOWED AS REQUIRED\n05105 SHIP'S CALL SIGN INFORMATION NOT POSTED NEAR THE RADIO STATION"
+   },
+   {
+    "ship": "WINNING QUEEN",
+    "date": "2026-02-04",
+    "port": "jingtang",
+    "defects": 2,
+    "detained": false,
+    "codes": "03108 THE CLOSING DEVICE OF FRESH WATER TANK AIR PIPE FOUND SEIZED\n11108 STARBOARD SIDE"
+   }
+  ],
   "caofeidian": [
    {
     "ship": "WINNING MISSION",
@@ -16782,24 +16799,6 @@
     "defects": 1,
     "detained": false,
     "codes": ""
-   }
-  ],
-  "jingtang": [
-   {
-    "ship": "SUNNY RIVER",
-    "date": "2026-09-29",
-    "port": "jingtang",
-    "defects": 2,
-    "detained": false,
-    "codes": "14501 THE GARAGE IN GALLEY NOT STOWED AS REQUIRED\n05105 SHIP'S CALL SIGN INFORMATION NOT POSTED NEAR THE RADIO STATION"
-   },
-   {
-    "ship": "WINNING QUEEN",
-    "date": "2026-02-04",
-    "port": "jingtang",
-    "defects": 2,
-    "detained": false,
-    "codes": "03108 THE CLOSING DEVICE OF FRESH WATER TANK AIR PIPE FOUND SEIZED\n11108 STARBOARD SIDE"
    }
   ],
   "subic bay": [
@@ -17113,10 +17112,10 @@
    "pontianak": 9,
    "onomichi": 9,
    "robert's bank": 9,
-   "jiangyin": 9,
    "tangshan": 8,
    "pohang": 8,
    "kawasaki": 8,
+   "jiangyin": 8,
    "zhanjiang": 8,
    "newcastle, nsw": 7,
    "chiba": 7,
@@ -17135,6 +17134,7 @@
    "subic bay": 4,
    "banten": 3,
    "banjarmasin": 3,
+   "jingtang": 3,
    "lumut": 3,
    "qinhuangdao": 3,
    "singapore": 3,
@@ -17142,7 +17142,6 @@
    "zhuhai": 2,
    "vung ang": 2,
    "panjang": 2,
-   "jingtang": 2,
    "董家口": 2,
    "nantong": 2,
    "muroran": 2,
@@ -17167,13 +17166,13 @@
    "dalian": 1,
    "铁山港": 1
   },
-  "this_year": 62,
+  "this_year": 63,
   "detained_total": 17,
   "with_codes": 39,
   "codes_uncertain": 4,
   "pdf_enriched": 0,
   "pdf_files_matched": 2,
-  "tmou_reconciled": 643,
+  "tmou_reconciled": 642,
   "tmou_mismatches": [
    {
     "ship": "WINNING INTEGRITY",
@@ -17182,7 +17181,7 @@
     "official": 1
    }
   ],
-  "tmou_unmatched": 46
+  "tmou_unmatched": 47
  },
  "missing": []
 }
