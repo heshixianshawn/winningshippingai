@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-02 19:45",
+ "generated": "2026-12-03 19:45",
  "version": "v2-live",
  "inputs": {
-  "fuel_price_hsfo": 596.5,
+  "fuel_price_hsfo": 611.5,
   "fuel_price_vlsfo": null,
   "hire_usd_day": 42000.0,
   "hire_source": "测试值",
   "freight_tightness": "—",
-  "price_date": "Nov 26"
+  "price_date": "Nov 30"
  },
  "ships": [
   {
