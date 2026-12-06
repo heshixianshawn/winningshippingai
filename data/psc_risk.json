@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-29T09:03:48",
- "source": "Tokyo MOU APCIS（源文件生成于 2026-11-29T09:03:36）",
+ "generated": "2026-12-06T09:03:14",
+ "source": "Tokyo MOU APCIS（源文件生成于 2026-12-06T09:03:03）",
  "ship_count": 65,
  "ships": {
   "SUNNY BEYLA": {
@@ -1515,7 +1515,7 @@
     }
    ],
    "status": "ok",
-   "scanned_at": "2026-11-29T09:01:07",
+   "scanned_at": "2026-12-06T09:00:37",
    "imo": "9336969",
    "note": "本次 TMOU 扫描未成功（详情为空(限流?)），以下为上次成功结果",
    "data_issue": null
@@ -1954,13 +1954,25 @@
   "SUNNY KEROUANE": {
    "risk_level": "High",
    "priority": "N/A",
-   "inspection_window": "27.09.2026 - 27.11.2026",
+   "inspection_window": "13.01.2027 - 13.03.2027",
    "weighting_points": 4,
    "company": {
     "name": "Qingdao Zhongji International Ships Management Co Ltd",
     "imo": "6223856"
    },
    "inspections": [
+    {
+     "date": "13.11.2026",
+     "place": "Jiangyin (China)",
+     "ship_name": "SUNNY KEROUANE",
+     "callsign": "5LVW2",
+     "mmsi": "636025112",
+     "flag": "Liberia",
+     "deficiencies": "4",
+     "detention": "no",
+     "risk_at_inspection": "High Risk Ship",
+     "inspection_id": "0BD07722-7649-4A6F-BB23-14C5F73B3850"
+    },
     {
      "date": "27.07.2026",
      "place": "Yantai (China)",
@@ -2167,7 +2179,7 @@
     }
    ],
    "status": "ok",
-   "scanned_at": "2026-09-16T23:36:39",
+   "scanned_at": "2026-12-06T09:00:49",
    "imo": "9398113",
    "note": null,
    "data_issue": null
@@ -9197,8 +9209,8 @@
     "imo": "0471029"
    },
    "inspections": [],
-   "status": "stale",
-   "scanned_at": "2026-11-15T09:01:45",
+   "status": "ok",
+   "scanned_at": "2026-12-06T09:01:13",
    "imo": "1037397",
    "note": "本次 TMOU 扫描未成功（详情为空(限流?)），以下为上次成功结果",
    "data_issue": null
@@ -9770,7 +9782,7 @@
     "imo": "0471029"
    },
    "inspections": [],
-   "status": "ok",
+   "status": "stale",
    "scanned_at": "2026-11-29T09:02:12",
    "imo": "1037402",
    "note": "本次 TMOU 扫描未成功（详情为空(限流?)），以下为上次成功结果"
@@ -9791,9 +9803,17 @@
    "note": "本次 TMOU 扫描未成功（详情为空(限流?)），以下为上次成功结果"
   },
   "WINNING DEVOTION": {
-   "status": "error",
-   "error": "详情为空(限流?)",
-   "name": "WINNING DEVOTION",
+   "risk_level": "Standard",
+   "priority": "I",
+   "weighting_points": 2,
+   "outstanding_deficiencies": 0,
+   "company": {
+    "name": "Qingdao Xingtong International Ships Management Co Ltd",
+    "imo": "0471029"
+   },
+   "inspections": [],
+   "status": "ok",
+   "scanned_at": "2026-12-06T09:03:03",
    "imo": "1084663",
    "note": "TMOU 扫描未成功，数据可能不完整"
   }
