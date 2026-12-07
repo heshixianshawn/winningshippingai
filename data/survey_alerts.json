@@ -1,13 +1,21 @@
 {
-  "generated": "2026-12-06 14:00",
+  "generated": "2026-12-07 14:00",
   "expired": [
+    {
+      "ship": "SUNNY KOGON",
+      "class": "CCS",
+      "name": "Class Annual Survey",
+      "description": "Class Annual Survey",
+      "date": "2026-12-06",
+      "days": -1
+    },
     {
       "ship": "SUNNY RIVER",
       "class": "RINA",
       "name": "ISM Safety Management",
       "description": "ISM Safety Management",
       "date": "2026-12-04",
-      "days": -2
+      "days": -3
     },
     {
       "ship": "WINNING NATURE",
@@ -15,7 +23,7 @@
       "name": "Boiler Survey (锅炉检验)",
       "description": "Boiler Survey (锅炉检验)",
       "date": "2026-12-03",
-      "days": -3
+      "days": -4
     },
     {
       "ship": "WINNING NATURE",
@@ -23,7 +31,7 @@
       "name": "Docking Survey (坞检)",
       "description": "Docking Survey (坞检)",
       "date": "2026-12-03",
-      "days": -3
+      "days": -4
     },
     {
       "ship": "SUNNY BOFFA",
@@ -31,7 +39,7 @@
       "name": "Load Line Renewal (载重线换证)",
       "description": "Load Line Renewal (载重线换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -39,7 +47,7 @@
       "name": "Safety Construction Renewal (构造安全换证)",
       "description": "Safety Construction Renewal (构造安全换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -47,7 +55,7 @@
       "name": "Safety Equipment Renewal (设备安全换证)",
       "description": "Safety Equipment Renewal (设备安全换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -55,7 +63,7 @@
       "name": "Safety Radio Renewal (无线电安全换证)",
       "description": "Safety Radio Renewal (无线电安全换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -63,7 +71,7 @@
       "name": "OPP Renewal (防油污换证)",
       "description": "OPP Renewal (防油污换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -71,7 +79,7 @@
       "name": "SPP Renewal (生活污水换证)",
       "description": "SPP Renewal (生活污水换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -79,7 +87,7 @@
       "name": "APP Renewal (防空气污染换证)",
       "description": "APP Renewal (防空气污染换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -87,7 +95,7 @@
       "name": "BWM Renewal (压载水换证)",
       "description": "BWM Renewal (压载水换证)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -95,7 +103,7 @@
       "name": "Boiler Survey (锅炉检验)",
       "description": "Boiler Survey (锅炉检验)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -103,7 +111,7 @@
       "name": "Docking Survey (坞检)",
       "description": "Docking Survey (坞检)",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -111,7 +119,7 @@
       "name": "Special Survey",
       "description": "Special Survey",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -119,7 +127,7 @@
       "name": "IHM",
       "description": "IHM",
       "date": "2026-11-27",
-      "days": -9
+      "days": -10
     },
     {
       "ship": "SUNNY BOFFA",
@@ -127,7 +135,7 @@
       "name": "Propeller Shaft Survey (尾轴检验)",
       "description": "Propeller Shaft Survey (尾轴检验)",
       "date": "2026-11-18",
-      "days": -18
+      "days": -19
     },
     {
       "ship": "WINNING WAVE",
@@ -135,7 +143,7 @@
       "name": "Class Annual Survey",
       "description": "Class Annual Survey",
       "date": "2026-11-18",
-      "days": -18
+      "days": -19
     },
     {
       "ship": "SUNNY FARANAH",
@@ -143,7 +151,7 @@
       "name": "ISPS",
       "description": "ISPS",
       "date": "2026-11-01",
-      "days": -35
+      "days": -36
     },
     {
       "ship": "WINNING WEALTH",
@@ -151,7 +159,7 @@
       "name": "Cargo Gear",
       "description": "Cargo Gear",
       "date": "2026-11-01",
-      "days": -35
+      "days": -36
     },
     {
       "ship": "WINNING ZEPHYR",
@@ -159,7 +167,7 @@
       "name": "DOC",
       "description": "DOC",
       "date": "2026-10-18",
-      "days": -35,
+      "days": -36,
       "doc_marker": true
     },
     {
@@ -168,7 +176,7 @@
       "name": "ISM Safety Management",
       "description": "ISM Safety Management",
       "date": "2026-10-31",
-      "days": -36
+      "days": -37
     },
     {
       "ship": "WINNING WEALTH",
@@ -176,7 +184,7 @@
       "name": "Class Special Survey for",
       "description": "Class Special Survey for",
       "date": "2026-10-12",
-      "days": -55
+      "days": -56
     },
     {
       "ship": "WINNING WEALTH",
@@ -184,7 +192,7 @@
       "name": "BTS (船底外部检验)",
       "description": "BTS (船底外部检验)",
       "date": "2026-10-12",
-      "days": -55
+      "days": -56
     },
     {
       "ship": "WINNING BRAVE",
@@ -192,7 +200,7 @@
       "name": "DOC",
       "description": "DOC",
       "date": "2026-09-05",
-      "days": -66,
+      "days": -67,
       "doc_marker": true
     },
     {
@@ -201,7 +209,7 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2026-08-18",
-      "days": -110
+      "days": -111
     },
     {
       "ship": "WINNING WISDOM",
@@ -209,19 +217,10 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2024-10-05",
-      "days": -792
+      "days": -793
     }
   ],
-  "urgent_7d": [
-    {
-      "ship": "SUNNY KOGON",
-      "class": "CCS",
-      "name": "Class Annual Survey",
-      "description": "Class Annual Survey",
-      "date": "2026-12-06",
-      "days": 0
-    }
-  ],
+  "urgent_7d": [],
   "warning_30d": [
     {
       "ship": "WINNING KINDNESS",
@@ -229,7 +228,7 @@
       "name": "Annual Survey",
       "description": "Annual Survey",
       "date": "2026-12-28",
-      "days": 22
+      "days": 21
     },
     {
       "ship": "WINNING BRIGHT",
@@ -237,7 +236,7 @@
       "name": "No.1 Prop. Shaft Svy",
       "description": "No.1 Prop. Shaft Svy",
       "date": "2027-01-03",
-      "days": 28
+      "days": 27
     }
   ],
   "info_90d": [
@@ -247,7 +246,7 @@
       "name": "Class Annual Survey",
       "description": "Class Annual Survey",
       "date": "2027-01-17",
-      "days": 42
+      "days": 41
     },
     {
       "ship": "WINNING TIMES",
@@ -255,7 +254,7 @@
       "name": "Class Intermediate Survey",
       "description": "Class Intermediate Survey",
       "date": "2027-01-17",
-      "days": 42
+      "days": 41
     },
     {
       "ship": "WINNING PEACE",
@@ -263,7 +262,7 @@
       "name": "ISM SMC",
       "description": "ISM SMC",
       "date": "2027-01-20",
-      "days": 45
+      "days": 44
     },
     {
       "ship": "WINNING PEACE",
@@ -271,7 +270,7 @@
       "name": "ISPS",
       "description": "ISPS",
       "date": "2027-01-20",
-      "days": 45
+      "days": 44
     },
     {
       "ship": "WINNING PEACE",
@@ -279,7 +278,7 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2027-01-20",
-      "days": 45
+      "days": 44
     },
     {
       "ship": "WINNING PEACE",
@@ -287,7 +286,7 @@
       "name": "SMC",
       "description": "SMC",
       "date": "2027-01-20",
-      "days": 45
+      "days": 44
     },
     {
       "ship": "SUNNY SIGUIRI",
@@ -295,7 +294,7 @@
       "name": "SMC",
       "description": "SMC",
       "date": "2027-01-23",
-      "days": 48
+      "days": 47
     },
     {
       "ship": "SUNNY SIGUIRI",
@@ -303,7 +302,7 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2027-01-23",
-      "days": 48
+      "days": 47
     },
     {
       "ship": "SUNNY SIGUIRI",
@@ -311,7 +310,7 @@
       "name": "ISSC (ISPS)",
       "description": "ISSC (ISPS)",
       "date": "2027-01-23",
-      "days": 48
+      "days": 47
     },
     {
       "ship": "WINNING PRIDE",
@@ -319,7 +318,7 @@
       "name": "Boiler Survey (锅炉检验)",
       "description": "Boiler Survey (锅炉检验)",
       "date": "2027-02-06",
-      "days": 62
+      "days": 61
     },
     {
       "ship": "WINNING PRIDE",
@@ -327,7 +326,7 @@
       "name": "Docking Survey (坞检)",
       "description": "Docking Survey (坞检)",
       "date": "2027-02-06",
-      "days": 62
+      "days": 61
     },
     {
       "ship": "WINNING RICH",
@@ -335,7 +334,7 @@
       "name": "Annual Survey",
       "description": "Annual Survey",
       "date": "2027-02-16",
-      "days": 72
+      "days": 71
     },
     {
       "ship": "SUNNY BEYLA",
@@ -343,7 +342,7 @@
       "name": "SMC",
       "description": "SMC",
       "date": "2027-02-23",
-      "days": 79
+      "days": 78
     },
     {
       "ship": "SUNNY BEYLA",
@@ -351,7 +350,7 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2027-02-23",
-      "days": 79
+      "days": 78
     },
     {
       "ship": "SUNNY BEYLA",
@@ -359,7 +358,7 @@
       "name": "ISPS",
       "description": "ISPS",
       "date": "2027-02-23",
-      "days": 79
+      "days": 78
     },
     {
       "ship": "SUNNY SKY",
@@ -367,7 +366,7 @@
       "name": "ISM SMC",
       "description": "ISM SMC",
       "date": "2027-02-24",
-      "days": 80
+      "days": 79
     },
     {
       "ship": "SUNNY SKY",
@@ -375,7 +374,7 @@
       "name": "ISPS",
       "description": "ISPS",
       "date": "2027-02-24",
-      "days": 80
+      "days": 79
     },
     {
       "ship": "SUNNY SKY",
@@ -383,7 +382,7 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2027-02-24",
-      "days": 80
+      "days": 79
     },
     {
       "ship": "SUNNY SKY",
@@ -391,7 +390,7 @@
       "name": "SMC",
       "description": "SMC",
       "date": "2027-02-24",
-      "days": 80
+      "days": 79
     },
     {
       "ship": "SUNNY ROUTE",
@@ -399,7 +398,7 @@
       "name": "- 26Mar2030 452.05a CRANE ILO Annual (central,Main Engine Overhead Travelling Crane)",
       "description": "- 26Mar2030 452.05a CRANE ILO Annual (central,Main Engine Overhead Travelling Crane)",
       "date": "2027-02-25",
-      "days": 81
+      "days": 80
     },
     {
       "ship": "SUNNY ROUTE",
@@ -407,7 +406,7 @@
       "name": "- 25Feb2027 • 563.01a CRANE ILO Annual (port,Provision Crane (Port))",
       "description": "- 25Feb2027 • 563.01a CRANE ILO Annual (port,Provision Crane (Port))",
       "date": "2027-02-25",
-      "days": 81
+      "days": 80
     },
     {
       "ship": "SUNNY ROUTE",
@@ -415,7 +414,7 @@
       "name": "- 25Feb2027 • 563.01b CRANE ILO Annual (stbd,Provision Crane (Starboard))",
       "description": "- 25Feb2027 • 563.01b CRANE ILO Annual (stbd,Provision Crane (Starboard))",
       "date": "2027-02-25",
-      "days": 81
+      "days": 80
     },
     {
       "ship": "SUNNY ROUTE",
@@ -423,7 +422,7 @@
       "name": "- 26Mar2030 563.10a DERRICK ILO  Annual (Provision Davit,stbd)",
       "description": "- 26Mar2030 563.10a DERRICK ILO  Annual (Provision Davit,stbd)",
       "date": "2027-02-25",
-      "days": 81
+      "days": 80
     },
     {
       "ship": "SUNNY LABE",
@@ -431,7 +430,7 @@
       "name": "SMC",
       "description": "SMC",
       "date": "2027-02-27",
-      "days": 83
+      "days": 82
     },
     {
       "ship": "SUNNY LABE",
@@ -439,7 +438,7 @@
       "name": "MLC",
       "description": "MLC",
       "date": "2027-02-27",
-      "days": 83
+      "days": 82
     },
     {
       "ship": "SUNNY FARANAH",
@@ -447,7 +446,7 @@
       "name": "Class Special Survey for",
       "description": "Class Special Survey for",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -455,7 +454,7 @@
       "name": "BTS (船底外部检验)",
       "description": "BTS (船底外部检验)",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -463,7 +462,7 @@
       "name": "Boiler Survey ( Oil-fired Aux.and Exh. Gas Composite Boiler)",
       "description": "Boiler Survey ( Oil-fired Aux.and Exh. Gas Composite Boiler)",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -471,7 +470,7 @@
       "name": "IOPP",
       "description": "IOPP",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -479,7 +478,7 @@
       "name": "IAPP",
       "description": "IAPP",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -487,7 +486,7 @@
       "name": "ISPP",
       "description": "ISPP",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -495,7 +494,7 @@
       "name": "Load Line",
       "description": "Load Line",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -503,7 +502,7 @@
       "name": "Safety Construction",
       "description": "Safety Construction",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -511,7 +510,7 @@
       "name": "Safety Equipment",
       "description": "Safety Equipment",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -519,7 +518,7 @@
       "name": "Safety Radio",
       "description": "Safety Radio",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -527,7 +526,7 @@
       "name": "BWM",
       "description": "BWM",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     },
     {
       "ship": "SUNNY FARANAH",
@@ -535,7 +534,7 @@
       "name": "Cargo Gear",
       "description": "Cargo Gear",
       "date": "2027-03-01",
-      "days": 85
+      "days": 84
     }
   ]
 }
