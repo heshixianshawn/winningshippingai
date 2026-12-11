@@ -1,10 +1,10 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "inputs": {
-  "hsfo_usd_t": 595.0,
+  "hsfo_usd_t": 584.5,
   "hire_usd_day": 42000.0,
   "hire_source": "测试值",
-  "price_date": "Dec 07",
+  "price_date": "Dec 08",
   "price_source": "Ship&Bunker"
  },
  "speed": [
@@ -22,7 +22,7 @@
    "binding": "economic",
    "rec_foc": 37.0,
    "cur_foc": 45.1,
-   "usd_per_t": 8.481,
+   "usd_per_t": 8.43,
    "solid_rpm": 46.0,
    "wind_verified_pct": 38.1,
    "current_state": "Laden",
@@ -42,7 +42,7 @@
      "binding": "economic",
      "rec_foc": 37.0,
      "cur_foc": 45.1,
-     "usd_per_t": 8.481,
+     "usd_per_t": 8.43,
      "solid_rpm": 46.0,
      "wind_verified_pct": 38.1
     },
@@ -60,7 +60,7 @@
      "binding": "economic",
      "rec_foc": 36.4,
      "cur_foc": 39.2,
-     "usd_per_t": 7.177,
+     "usd_per_t": 7.133,
      "solid_rpm": 45.0,
      "wind_verified_pct": 100.0
     }
@@ -80,7 +80,7 @@
    "binding": "economic",
    "rec_foc": 32.6,
    "cur_foc": 33.7,
-   "usd_per_t": 7.342,
+   "usd_per_t": 7.301,
    "solid_rpm": 46.0,
    "wind_verified_pct": 91.7,
    "current_state": "Ballast",
@@ -100,7 +100,7 @@
      "binding": "economic",
      "rec_foc": 32.6,
      "cur_foc": 33.7,
-     "usd_per_t": 7.342,
+     "usd_per_t": 7.301,
      "solid_rpm": 46.0,
      "wind_verified_pct": 91.7
     }
@@ -120,7 +120,7 @@
    "binding": "economic",
    "rec_foc": 35.9,
    "cur_foc": 40.8,
-   "usd_per_t": 7.237,
+   "usd_per_t": 7.194,
    "solid_rpm": 46.0,
    "wind_verified_pct": 26.5,
    "current_state": "Ballast",
@@ -140,7 +140,7 @@
      "binding": "economic",
      "rec_foc": 55.2,
      "cur_foc": 55.7,
-     "usd_per_t": 9.098,
+     "usd_per_t": 9.028,
      "solid_rpm": 51.0,
      "wind_verified_pct": 86.1
     },
@@ -158,7 +158,7 @@
      "binding": "economic",
      "rec_foc": 35.9,
      "cur_foc": 40.8,
-     "usd_per_t": 7.237,
+     "usd_per_t": 7.194,
      "solid_rpm": 46.0,
      "wind_verified_pct": 26.5
     }
@@ -178,7 +178,7 @@
    "binding": "economic",
    "rec_foc": 49.23,
    "cur_foc": 50.2,
-   "usd_per_t": 8.745,
+   "usd_per_t": 8.682,
    "solid_rpm": 52.0,
    "wind_verified_pct": 94.4,
    "current_state": "Laden",
@@ -198,7 +198,7 @@
      "binding": "economic",
      "rec_foc": 49.23,
      "cur_foc": 50.2,
-     "usd_per_t": 8.745,
+     "usd_per_t": 8.682,
      "solid_rpm": 52.0,
      "wind_verified_pct": 94.4
     },
@@ -216,7 +216,7 @@
      "binding": "economic",
      "rec_foc": 52.17,
      "cur_foc": 34.7,
-     "usd_per_t": 7.542,
+     "usd_per_t": 7.485,
      "solid_rpm": 46.0,
      "wind_verified_pct": 76.5
     }
